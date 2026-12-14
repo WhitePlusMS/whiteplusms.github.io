@@ -1,5 +1,10 @@
 # 网站更新说明
 
+## 2026-12-14 · 站点地图提交与备用格式
+
+- Google Search Console 和 Bing Webmaster Tools 均已验证根站点，分别提交 `sitemap.xml`。Bing 报告成功处理并发现 18 个网址。Google 实时测试可以访问 XML，初次地图报告仍显示抓取失败，中文产品首页已加入优先抓取队列。发现网址和请求抓取不代表已被收录。
+- 修改 `dsh-git-graph/finish.mjs`，用构建中已核对的中英文规范网址生成 UTF-8 纯文本地图 `/sitemap.txt`，每行一个地址，作为 Google 备用提交入口。保留原 XML、语言关联和 robots.txt 中的主地图。两个格式共用页面列表，不单独维护第二套网址。
+
 ## 2026-12-14 · Google 和 Bing 站点验证
 
 - 修改根目录 `index.html`，在即时跳转标签之前加入 Google Search Console 和 Bing Webmaster Tools 提供的公开验证标签。验证范围是 https://whiteplusms.github.io/ ，覆盖中英文页面。
