@@ -8,16 +8,16 @@ const colors = {
 }
 const branches = [
   { color: 'blue', path: 'M-30 118 C42 118 112 152 112 231V349C112 441 243 402 243 514V806', pulse: 0,
-    nodes: [[112,215,'main',260], [156,414,'merge',510]] },
+    nodes: [[112,266,'main',320], [156,414,'merge',510]] },
   { color: 'green', path: 'M-20 368 C55 368 112 357 112 266', pulse: 5700,
     nodes: [[68,351,'search',510]] },
-  { color: 'pink', path: 'M-40 543 C82 543 82 600 82 600S82 656 172 656H258', pulse: 3100,
+  { color: 'pink', path: 'M-40 543 C82 543 82 600 82 600S82 656 172 656H243', pulse: 3100,
     nodes: [[82,600,'v1.0.4',640]] },
-  { color: 'green', path: 'M1470 151 C1347 151 1315 218 1315 296V329C1315 430 1195 399 1195 710', pulse: 4000,
+  { color: 'green', path: 'M1470 151 C1347 151 1315 218 1315 296V329C1315 430 1195 399 1195 685V710', pulse: 4000,
     nodes: [[1367,178,'feature',210], [1315,302,'merge',390]] },
-  { color: 'pink', path: 'M1208 107C1208 209 1315 152 1315 295', pulse: 2200,
+  { color: 'pink', path: 'M1208 107C1208 209 1315 152 1315 302', pulse: 2200,
     nodes: [[1208,107,'fix',245]] },
-  { color: 'blue', path: 'M1460 397C1376 397 1357 450 1357 518V567C1357 653 1293 685 1184 685', pulse: 7200,
+  { color: 'blue', path: 'M1460 397C1376 397 1357 450 1357 518V567C1357 653 1293 685 1195 685', pulse: 7200,
     nodes: [[1357,517,'release',760]] },
 ] as const
 const sides = [branches.slice(0,3), branches.slice(3)]
@@ -118,12 +118,17 @@ svg{position:absolute;top:0;width:22.222222%;height:100%;overflow:visible}
   svg{transition:transform .45s ease-out}
   .left{transform:translate(calc(-1 * var(--dx,0px)),var(--dy,0px))}
   .right{transform:translate(var(--dx,0px),var(--dy,0px))}
-  path{stroke-dasharray:1;animation:draw 1.35s ease-out both}
+  path{animation:draw 1.35s ease-out backwards}
   .node{animation:pop .29s cubic-bezier(.22,.94,.5,1.42) both}
   .halo{animation:breathe 3.1s ease-out infinite}
 }
 @media(prefers-reduced-motion:reduce){.pulse{display:none}}
-@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+/* Only dash the paths during entry. Non-scaling strokes measure dashes in screen space. */
+@keyframes draw{
+  from,to{vector-effect:none;stroke-dasharray:1}
+  from{stroke-dashoffset:1}
+  to{stroke-dashoffset:0}
+}
 @keyframes pop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
 @keyframes breathe{from{transform:scale(1);opacity:.26}to{transform:scale(2.7);opacity:0}}
 </style>
