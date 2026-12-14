@@ -35,3 +35,10 @@ npm run preview
 ## 素材
 
 首页提交记录是模拟数据。演示 GIF 和功能截图取自 [Git Graph 1.0.0](https://github.com/WhitePlusMS/dsh-git-graph/tree/v1.0.0/docs/screenshots/1.0.0)。图标、演示素材及字体许可见 `dsh-git-graph/pages/public/`。分享图取自本站首页。
+
+更新中英文演示时，保留指南使用的 GIF。在各自的 `pages/public/media/{en,zh}/` 目录为首页生成同名 MP4 和静态 WebP。以下命令以提交演示为例，文件名换成 `compare-review` 即可处理审阅演示。部署时直接使用这些文件，无需安装 FFmpeg。
+
+```sh
+ffmpeg -i commit-diff.gif -an -vf "fps=25,format=yuv420p" -c:v libx264 -preset slow -tune animation -crf 16 -movflags +faststart commit-diff.mp4
+ffmpeg -i commit-diff.gif -frames:v 1 -c:v libwebp -lossless 1 -compression_level 6 commit-diff.webp
+```

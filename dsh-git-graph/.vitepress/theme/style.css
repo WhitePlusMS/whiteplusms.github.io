@@ -107,6 +107,7 @@ h2{font-size:clamp(40px,4.2vw,64px);margin-bottom:30px}
 .active button svg{transform:rotate(90deg)}
 .feature figure{text-align:center;background:#e7f8fe;border-radius:24px;padding:32px}
 .feature figure img{max-height:510px;margin:auto;object-fit:contain;border-radius:9px}
+.feature video{display:block;width:100%;height:auto;aspect-ratio:5/3;border-radius:9px}
 .thumbs{display:flex;justify-content:center;gap:12px;margin-top:20px}
 .thumbs button{padding:0;width:20%;background:white;border-radius:6px;overflow:hidden;opacity:.65}
 .thumbs button[aria-pressed=true],.thumbs button:hover{outline:3px solid #2865e3;opacity:1}

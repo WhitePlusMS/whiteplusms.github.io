@@ -6,6 +6,7 @@ import {ArrowRight,ArrowUpRight,Download,Globe,Menu,X,ChevronRight,ChevronDown,B
 import Graph from './Graph.vue'
 import Branches from './Branches.vue'
 import Install from './Install.vue'
+import DemoVideo from './DemoVideo.vue'
 
 const {theme,page,frontmatter}=useData<ProductSite>()
 const requestedPath=ref('/'+page.value.relativePath.replace(/index\.md$/,''))
@@ -37,15 +38,30 @@ const docs=[
 ]
 const currentGuide=computed(()=>docs.find(([slug])=>page.value.relativePath.endsWith('/'+slug+'/index.md')))
 const demos=[
- ['commit-diff.gif','Explore commit history','浏览提交历史','Follow a branch to its tip. Open a commit and switch from the changed lines to the full file at that revision.','沿分支定位到最新提交，点开文件查看改动行，也能切换到该版本的完整原文。','git-history'],
- ['compare-review.gif','Review a diff','逐个审阅文件','Pick two commits. Open each file to mark it reviewed, then return to the same comparison to continue.','选择两次提交，逐个打开文件标为已阅。下次按相同方向打开比较，就能接着上次的进度。','diff-review'],
+ ['commit-diff.mp4','Explore commit history','浏览提交历史','Follow a branch to its tip. Open a commit and switch from the changed lines to the full file at that revision.','沿分支定位到最新提交，点开文件查看改动行，也能切换到该版本的完整原文。','git-history'],
+ ['compare-review.mp4','Review a diff','逐个审阅文件','Pick two commits. Open each file to mark it reviewed, then return to the same comparison to continue.','选择两次提交，逐个打开文件标为已阅。下次按相同方向打开比较，就能接着上次的进度。','diff-review'],
  ['merge-direction.png','Merge branches','合并分支','Check the source and destination before merging. Cherry-pick one commit if you only need a single fix.','合并前核对来源分支和接收分支。只需要一处修复时，可以拣选单条提交。','branches'],
  ['repositories.png','Switch repositories','切换仓库','Tell same-named repositories apart by path and open initialized submodules in the same sidebar.','按路径区分同名仓库，也可以在同一个侧栏里打开已初始化的子模块。','repositories']
 ]
+const media=(file:string)=>'/media/'+(zh.value?'zh':'en')+'/'+file
+const preview=(file:string)=>media(file.replace(/\.mp4$/,'.webp'))
+const selectedMedia=computed(()=>media(demos[active.value][0]))
 const questions=[
- ['Does the graph need an API key?','看图需要 API Key 吗？','No. The sidebar uses Git on the DSH Host directly, without sending a chat message.','不需要。侧栏直接使用 DSH Host 上的 Git，无需发送聊天消息。'],
- ['Can the AI change my repository?','AI 能通过插件改动仓库吗？','The git_graph tool only reads history, refs and status. The sidebar can write to Git when you run commands such as checkout, merge or push.','模型的 git_graph 工具只读取历史、引用和状态。你在侧栏执行检出、合并或推送时，可以修改仓库。'],
- ['Can I use DSH 0.2?','DSH 0.2 可以安装吗？','For DSH 0.2 starting at 0.2.2-rc.1, choose the 0.2.x install command to pin plugin 1.0.2.','0.2 系列从 0.2.2-rc.1 起可用。选择 0.2.x 安装命令，固定使用插件 1.0.2。']
+ ['How do I review several commits from an AI agent?','AI 连续提交了几次，怎样一起看？',
+  'In Git Graph, select the commit just before the task. Hold Ctrl (Cmd on macOS) and select the last commit. The comparison shows all changes between those two versions, including edits by other people.',
+  '在 Git Graph 中先选任务开始前的提交，再按住 Ctrl（macOS 用 Cmd）点最后一次提交。逐个打开文件就能看两版之间的差异，其中也可能包含其他人的改动。'],
+ ['Do I need an API key to view Git history?','查看提交历史需要 API Key 吗？',
+  'No. Git Graph reads the repository with Git on the DSH Host. You can browse commits and file changes without sending a chat message.',
+  '不需要。Git Graph 直接调用 DSH 主机上的 Git，打开侧栏就能查看提交和文件差异，无需发送聊天消息。'],
+ ['Can the AI push code through Git Graph?','AI 能通过 Git Graph 推送代码吗？',
+  'No. The git_graph tool only reads history, refs and status. You can run Git commands such as merge and push in the sidebar. Other tools have separate permissions.',
+  '不能。模型使用的 git_graph 工具只能查询历史、引用和状态。你可以在侧栏手动合并或推送，其他工具的权限需要单独确认。'],
+ ['Why don’t I see a teammate’s latest commit?','刷新后为什么看不到同事的提交？',
+  'Refresh reads the local repository. Use Fetch from all remotes in Git Graph to update remote references, then check the remote branch. Pull only when you want to integrate the changes.',
+  '刷新只会重新读取本地仓库。在 Git Graph 里点「从所有远端获取」，再查看对应的远端分支。需要把这些改动合入当前分支时再拉取。'],
+ ['Which Git Graph version works with DSH 0.2?','DSH 0.2 应该装哪个版本？',
+  'For DSH 0.2.x starting at 0.2.2-rc.1, select the 0.2.x command in the installer on this page. It installs Git Graph 1.0.2.',
+  'DSH 0.2 系列从 0.2.2-rc.1 起可安装 Git Graph 1.0.2。在本页安装区选择 0.2.x，再复制对应的命令。']
 ]
 const nav=computed(()=>[[base.value+'#features',zh.value?'功能演示':'Features'],[base.value+'install/',zh.value?'使用指南':'Docs'],[base.value+'faq/','FAQ'],[base.value+'changelog/',zh.value?'更新日志':'Changelog']])
 
@@ -65,7 +81,7 @@ const nav=computed(()=>[[base.value+'#features',zh.value?'功能演示':'Feature
  <div class="intro">
   <a class="release" :href="theme.repo+'/releases/tag/v'+theme.release.version"><i/>v{{theme.release.version}} {{zh?'已发布':'is out'}} <ChevronRight/></a>
   <h1>DSH <span>Git Graph</span></h1>
-  <p>{{zh?'Git Graph 是 DeepSeek Harness Web 的图形化 Git 客户端。你可以在侧栏查看提交图、审阅差异、合并分支和推送代码。':'Git Graph is a visual Git client for DeepSeek Harness Web. Review diffs, merge branches and push from the sidebar.'}}</p>
+  <p>{{zh?'Git Graph 是 DeepSeek Harness Web 的开源 Git 插件。在 DSH 对话旁查看提交图，逐个文件审查 AI 的改动，再合并分支、推送代码。':'Git Graph is an open-source Git plugin for DeepSeek Harness Web. In the DSH sidebar, browse commits, review AI edits file by file, merge branches and push.'}}</p>
   <div class="actions">
    <a class="primary" href="#install"><Download/>{{zh?'安装插件':'Install plugin'}}</a>
    <a class="secondary" :href="base+'git-history/'"><BookOpen/>{{zh?'使用指南':'Read the docs'}}</a>
@@ -82,13 +98,15 @@ const nav=computed(()=>[[base.value+'#features',zh.value?'功能演示':'Feature
   </div>
  </div>
  <figure>
-  <a :href="'/media/'+(zh?'zh':'en')+'/'+demos[active][0]" target="_blank" rel="noopener">
-   <img :key="demos[active][0]" :src="'/media/'+(zh?'zh':'en')+'/'+demos[active][0]" :alt="demos[active][zh?2:1]" loading="lazy">
+  <DemoVideo v-if="selectedMedia.endsWith('.mp4')" :key="selectedMedia" :src="selectedMedia"
+   :poster="preview(demos[active][0])" :label="demos[active][zh?2:1]"/>
+  <a v-else :href="selectedMedia" target="_blank" rel="noopener">
+   <img :key="selectedMedia" :src="selectedMedia" :alt="demos[active][zh?2:1]" loading="lazy">
   </a>
   <div class="thumbs">
-   <button v-for="(d,i) in demos" :key="d[0]" :aria-label="d[zh?2:1]" :aria-pressed="i===active" @click="active=i"><img :src="'/media/'+(zh?'zh':'en')+'/'+d[0]" alt="" loading="lazy"></button>
+   <button v-for="(d,i) in demos" :key="d[0]" :aria-label="d[zh?2:1]" :aria-pressed="i===active" @click="active=i"><img :src="preview(d[0])" alt="" loading="lazy"></button>
   </div>
-  <figcaption><a :href="'/media/'+(zh?'zh':'en')+'/'+demos[active][0]" target="_blank" rel="noopener">{{zh?'Git Graph 1.0.0 实机演示 · 查看原图':'Git Graph 1.0.0 in DSH Web · Open full size'}} ↗</a></figcaption>
+  <figcaption><a :href="selectedMedia" target="_blank" rel="noopener">{{zh?'Git Graph 1.0.0 实机演示 · 单独打开':'Git Graph 1.0.0 in DSH Web · Open full size'}} ↗</a></figcaption>
  </figure>
 </section>
 <section class="setup" id="install"><div class="wrap split">
@@ -103,7 +121,7 @@ const nav=computed(()=>[[base.value+'#features',zh.value?'功能演示':'Feature
   <a v-for="topic in topics" :key="topic[0]" :href="base+topic[0]+'/'">{{topic[zh?4:3]}} <ArrowRight aria-hidden="true"/></a>
  </div>
 </section>
-<section class="wrap questions split">
+<section class="wrap questions split" id="faq">
  <div><h2>{{zh?'常见问题':'FAQ'}}</h2><a class="link" :href="base+'faq/'">{{zh?'更多问题':'All questions'}}<ArrowRight/></a></div>
  <div><details v-for="q in questions" :key="q[0]"><summary>{{q[zh?1:0]}}</summary><p>{{q[zh?3:2]}}</p></details></div>
 </section>

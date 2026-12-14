@@ -27,6 +27,15 @@ for(const prefix of ['','zh/']){
    assert.equal(crumbs['@type'],'BreadcrumbList')
    assert.equal(crumbs.itemListElement[1].item,url)
    assert(html.includes('href="'+content.citation+'"'),path)
+  }else{
+   assert.equal(html.match(/<summary\b/g)?.length,5,path)
+   assert(!html.includes('.gif'),path)
+   assert.match(html,/<video\b[^>]*preload="none"/)
+   for(const name of ['commit-diff','compare-review']){
+    const media='media/'+(prefix?'zh':'en')+'/'+name
+    assert(html.includes('/'+media+'.webp'),path)
+    for(const ext of ['.mp4','.webp']) assert(existsSync(dist+media+ext),media+ext)
+   }
   }
   const title=html.match(/<title>(.*?)<\/title>/)?.[1]
   assert(title && !titles.has(title),path)
