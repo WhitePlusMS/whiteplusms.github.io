@@ -4,6 +4,7 @@
 
 - [Product](https://whiteplusms.github.io/dsh-git-graph/)
 - [Installation and compatibility](https://whiteplusms.github.io/dsh-git-graph/install/)
-- [中文使用指南](https://whiteplusms.github.io/zh/dsh-git-graph/)
+- [中文官网](https://whiteplusms.github.io/zh/dsh-git-graph/)
+- [中文安装指南与版本对照](https://whiteplusms.github.io/zh/dsh-git-graph/install/)
 - [Source code](https://github.com/WhitePlusMS/dsh-git-graph)
 - [Published releases](https://github.com/WhitePlusMS/dsh-git-graph/releases/latest)

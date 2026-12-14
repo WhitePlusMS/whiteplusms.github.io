@@ -54,7 +54,7 @@ const nav=computed(()=>[[base.value+'#features',zh.value?'功能演示':'Feature
  <div class="intro">
   <a class="release" :href="theme.repo+'/releases/tag/v'+theme.release.version"><i/>v{{theme.release.version}} {{zh?'已发布':'is out'}} <ChevronRight/></a>
   <h1>DSH <span>Git Graph</span></h1>
-  <p>{{zh?'在 DeepSeek Harness 右侧栏查看提交图、审阅代码和管理分支。':'Visualize Git history, review diffs, and manage branches in the DeepSeek Harness sidebar.'}}</p>
+  <p>{{zh?'Git Graph 是 DeepSeek Harness Web 的图形化 Git 客户端。你可以在侧栏查看提交图、审阅差异、合并分支和推送代码。':'Git Graph is a visual Git client for DeepSeek Harness Web. Review diffs, merge branches and push from the sidebar.'}}</p>
   <div class="actions">
    <a class="primary" href="#install"><Download/>{{zh?'安装插件':'Install plugin'}}</a>
    <a class="secondary" :href="base+'git-history/'"><BookOpen/>{{zh?'使用指南':'Read the docs'}}</a>
@@ -92,7 +92,7 @@ const nav=computed(()=>[[base.value+'#features',zh.value?'功能演示':'Feature
 <main v-else-if="page.isNotFound" class="wrap article"><h1>404</h1><a class="link" href="/dsh-git-graph/">Git Graph <ArrowRight/></a></main>
 <main v-else class="wrap guide">
  <aside><a v-for="d in docs" :key="d[0]" :href="base+d[0]+'/'" :aria-current="page.relativePath.endsWith('/'+d[0]+'/index.md')?'page':undefined">{{d[zh?2:1]}}</a></aside>
- <article class="article"><h1>{{frontmatter.title}}</h1><Install v-if="frontmatter.install" :zh="zh"/><Content/></article>
+ <article class="article"><h1>{{frontmatter.title}}</h1><Install v-if="frontmatter.install" :zh="zh" guide/><Content/></article>
 </main>
 <footer><div class="wrap"><a href="https://github.com/WhitePlusMS">© WhitePlusMS</a><a :href="theme.repo">GitHub <ArrowUpRight/></a><a href="https://www.npmjs.com/package/@whiteplusms/dsh-git-graph">npm <ArrowUpRight/></a><a href="/plugin-license.txt">MIT</a></div></footer>
 </div>

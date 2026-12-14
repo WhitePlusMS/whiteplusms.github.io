@@ -1,5 +1,13 @@
 # 网站更新说明
 
+## 2026-12-14 · 官网搜索入口与静态版本对照
+
+- 修改 `dsh-git-graph/.vitepress/theme/Layout.vue`，在中英文首页首段说明 Git Graph 是 DeepSeek Harness Web 的图形化 Git 客户端，并列出可主动执行的合并和推送，避免用户把模型工具的只读限制理解为整个插件的限制。
+- 修改同目录的 `Install.vue`、`style.css`，新增 `InstallCommand.vue`。首页保留版本切换，安装指南用静态表格并列展示两组 DSH、Node.js、插件版本和完整安装命令。两处共享同一组数据和复制逻辑，窄屏逐组排列。当前版本从构建数据读取，兼容的 DSH 0.2 系列固定使用 1.0.2。
+- 修改 `dsh-git-graph/pages/dsh-git-graph/install/index.md` 和 `pages/zh/dsh-git-graph/install/index.md`，补充双语摘要、带作用域的 npm 来源链接与更新说明。修改 `pages/public/llms.txt`，区分中文首页及安装指南入口。
+- 修改 `dsh-git-graph/finish.mjs`，构建后核对两种语言的安装表格均包含两条完整命令，防止后续改动使命令只能通过点击获取。
+- 本地通过类型检查、静态构建、54 个站内链接与资源目标检查、320 至 1440 像素宽度检查和双语复制测试。插件仓库的 About 与两份 README 已链接本站，插件提交 `5aec22f` 仅涉及 README。未更改插件发布配置或 npm 包。
+
 ## 2026-12-14 · 修复官网示例筛选后图谱消失
 
 - 在已发布的中文首页复现问题。选择 `main` 后有五条提交，左栏只有独立图标，未渲染图谱。另两个分支也存在同样问题。

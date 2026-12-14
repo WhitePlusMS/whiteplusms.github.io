@@ -1,12 +1,12 @@
 ---
 title: "Install Git Graph"
-description: "Pick the right Git Graph package for DSH Web and verify the sidebar installation."
+description: "Install @whiteplusms/dsh-git-graph in DeepSeek Harness Web. Compare DSH and Node.js requirements, copy the matching command and verify the sidebar."
 install: true
 ---
 
-## Check your DSH version
+## Which package should I use?
 
-Run `dsh --version` on the DSH Host. Use the matching option above to copy the installation command. You need Git, Node.js and pnpm on that machine. The package name includes `@whiteplusms/`. The unscoped package is a different project.
+Use [@whiteplusms/dsh-git-graph](https://www.npmjs.com/package/@whiteplusms/dsh-git-graph) on the DSH Host with Git and pnpm installed. Keep the `@whiteplusms/` prefix. The unscoped package belongs to a different project.
 
 ## Start the sidebar
 
@@ -16,7 +16,7 @@ Run `dsh --version` on the DSH Host. Use the matching option above to copy the i
 
 ## Verify or update
 
-Run `dsh plugin --profile web list @whiteplusms/dsh-git-graph` to check the installed version. To update, stop the profile, repeat the install and restart. Keep the 1.0.2 pin on compatible DSH 0.2 installations.
+Run `dsh plugin --profile web list @whiteplusms/dsh-git-graph` to check the installed version. To update, stop the profile, repeat the matching installation command and restart.
 
 For DSH 0.3.0-rc.1 you can also [download the latest release archive](https://github.com/WhitePlusMS/dsh-git-graph/releases/latest/download/dsh-git-graph.tgz) and install it using `dsh plugin --profile web add ./dsh-git-graph.tgz`.
 

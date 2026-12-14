@@ -129,10 +129,11 @@ h2{font-size:clamp(40px,4.2vw,64px);margin-bottom:30px}
 .choices [aria-pressed=true]{background:#b2efd6;color:#064834}
 .install-box p{font-size:15px}
 .terminal{padding:17px 19px;gap:14px;border-radius:13px;background:#10191e;color:white;margin:14px 0 4px;font-size:15px;justify-content:space-between}
-.terminal code{overflow-wrap:anywhere}
+.terminal code{overflow-wrap:anywhere;text-wrap:balance}
 .terminal button{padding:6px;color:#9cf7ce}
 .terminal svg{width:20px}
-.install-box [role=status]{position:absolute;right:0;font-size:14px}
+.command{position:relative}
+.command [role=status]{position:absolute;right:0;font-size:14px}
 details{border-radius:12px;padding:22px 25px;background:#f3f7fa;margin-bottom:10px}
 summary{font-weight:650;font-size:19px}
 details p{margin-top:12px}
@@ -156,7 +157,13 @@ footer a:first-child{margin-right:auto}
 .article img{max-height:640px;object-fit:contain;margin:28px auto}
 .article table{border-collapse:collapse;font-size:16px}
 .article th,.article td{border-bottom:1px solid #dce5ed;padding:12px;text-align:left}
-.article .install-box{margin-bottom:48px}
+.article .compat{width:100%;table-layout:fixed;margin-top:28px}
+.compat caption{text-align:left;font-weight:700;font-size:20px;margin-bottom:12px}
+.compat thead{background:#ecfaf7}
+.compat th:first-child{width:36%}
+.compat tbody th{font-weight:500;line-height:1.9}
+.compat td{padding-bottom:25px}
+.compat .terminal{margin:6px 0 0;font-size:14px}
 @media(max-width:1000px){
  .wrap{width:92%}
  nav{gap:20px}
@@ -171,6 +178,10 @@ footer a:first-child{margin-right:auto}
  .feature figure{padding:14px}
 }
 @media(max-width:760px){
+ .compat thead{position:absolute;clip-path:inset(50%);width:1px;overflow:hidden}
+ .compat tbody,.compat tr,.compat th:first-child,.compat td{display:block;width:100%}
+ .article .compat tbody th{background:#ecfaf7;border:0;padding:10px 14px}
+ .article .compat td{padding:10px 0 28px}
  .wrap{width:89%}
  .nav{height:68px}
  .brand{font-size:21px;gap:3px}
