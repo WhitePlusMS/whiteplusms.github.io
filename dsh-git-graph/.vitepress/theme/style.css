@@ -77,7 +77,7 @@ body:has(.expanded){overflow:hidden}
 .head{color:#526270;font-size:14px;font-weight:600;background:#f8fafc;height:38px;border-bottom:1px solid var(--edge)}
 .history{position:relative;min-height:140px}
 .lanes{pointer-events:none;position:absolute;left:0;top:0}
-.entry{height:50px;border-bottom:1px solid var(--edge);font-weight:500}
+.entry{height:var(--row-height);border-bottom:1px solid var(--edge);font-weight:500}
 .entry:last-of-type{border-bottom:none}
 .entry:hover,.entry[aria-pressed=true]{background:#f0f8ff;color:inherit}
 .entry code,.entry>span:nth-child(n+3){font-size:14px;color:#495a69}
@@ -203,8 +203,6 @@ footer a:first-child{margin-right:auto}
  .entry .subject{gap:5px;flex-wrap:wrap;align-content:center;row-gap:1px}
  .ref{font-size:12px;line-height:18px;padding-inline:4px}
  .entry .subject>span{flex-basis:100%}
- .history:has(.diff) .entry[aria-pressed=false]{display:none}
- .history:has(.diff) .lanes{display:none}
  .note{max-width:85%;margin:18px auto 0;text-wrap:balance}
  .split,.guide{display:block;padding-block:54px}
  .split>div+div,.feature figure{margin-top:35px}
