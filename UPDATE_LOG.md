@@ -1,5 +1,11 @@
 # 网站更新说明
 
+## 2026-12-14 · Google 和 Bing 站点验证
+
+- 修改根目录 `index.html`，在即时跳转标签之前加入 Google Search Console 和 Bing Webmaster Tools 提供的公开验证标签。验证范围是 https://whiteplusms.github.io/ ，覆盖中英文页面。
+- 修改 `dsh-git-graph/.vitepress/config.ts`，构建时从根入口读取两条验证标签，同时输出到实际跳转目标，保留原有的跳转和规范网址。更换个人主页时应保留验证标签。
+- 两个平台分别添加本站，使用现有的 `/sitemap.xml`。没有新增统计脚本、访问令牌或插件依赖。
+
 ## 2026-12-14 · 官网搜索入口与静态版本对照
 
 - 修改 `dsh-git-graph/.vitepress/theme/Layout.vue`，在中英文首页首段说明 Git Graph 是 DeepSeek Harness Web 的图形化 Git 客户端，并列出可主动执行的合并和推送，避免用户把模型工具的只读限制理解为整个插件的限制。

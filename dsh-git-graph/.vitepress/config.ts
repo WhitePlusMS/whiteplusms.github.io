@@ -1,9 +1,13 @@
 import type { ProductSite } from './theme/types'
+import {readFileSync} from 'node:fs'
 import { defineConfigWithTheme } from 'vitepress'
 import release from './release.json' with {type:'json'}
 
 const origin = 'https://whiteplusms.github.io'
 const repo = 'https://github.com/WhitePlusMS/dsh-git-graph'
+// Keep the root and its instant redirect destination verifiable with the same tags.
+const verification = [...readFileSync('../index.html','utf8').matchAll(/<meta name="(google-site-verification|msvalidate\.01)" content="([^"]+)"/g)]
+  .map(([,name,content]): ['meta',Record<string,string>]=>['meta',{name,content}])
 export default defineConfigWithTheme<ProductSite>({
   srcDir: 'pages',
   title: 'Git Graph · WhitePlusMS',
@@ -23,6 +27,7 @@ export default defineConfigWithTheme<ProductSite>({
     const zh = path !== en
     const url = origin + path
     return [
+      ...(path==='/dsh-git-graph/'?verification:[]),
       ['link',{rel:'canonical',href:url}],
       ...['en','zh-CN','x-default'].map(hreflang => ['link',{rel:'alternate',hreflang,href:origin+(hreflang==='zh-CN'?'/zh':'')+en}] as ['link',Record<string,string>]),
       ['meta',{property:'og:title',content:p.title}],
