@@ -1,5 +1,15 @@
 # 网站更新说明
 
+## 2026-12-14 · Git Graph 1.0.5 统一安装命令
+
+- 原因：插件 1.0.5 将 DSH 0.2 与 0.3 的兼容范围合并，同一份插件包可供两个系列使用。旧版切换按钮会让用户继续安装 1.0.2。
+- `dsh-git-graph/.vitepress/release.json` 同步版本、DSH 和 Node.js 声明。`.vitepress/theme/Install.vue`、`InstallCommand.vue`、`Layout.vue`、`style.css` 删除两个版本选项、命令切换逻辑和对照表样式，首页与指南共用一条不固定版本的命令，更新双语问答。
+- `dsh-git-graph/pages/{,zh/}dsh-git-graph/{install,troubleshooting,changelog}/index.md`、中文首页 `pages/zh/dsh-git-graph/index.md`、`pages/public/llms.txt` 与仓库 `README.md` 更新兼容说明，补充实际版本检查、宿主 Node.js 要求与包管理器暂缓选用新包时的下载方法。历史版本信息保留在更新记录中。
+- `dsh-git-graph/finish.mjs` 检查双语首页、安装页各有且仅有一条可复制的 npm 安装命令，阻止固定旧版本的指令重新上线。网站仍在独立仓库构建，不操作插件发布流水线。
+- 已通过类型检查与静态构建，浏览器验证了中英文首页及安装页的剪贴板内容、26 页四种屏宽布局、语言切换、主题导航和面包屑。发布前需用 npm 的 latest 数据执行同步校验。
+
+- 双语排错页补充两个可在空白宿主上复现的异常，分别为 DSH 0.2.2-alpha.2 的会话创建异常和 0.2.3-alpha.1 的 Cordis 导出缺失，指导用户先恢复宿主可用性。
+
 ## 2026-12-14 · 减少双语首页媒体下载，补充产品介绍与问答
 
 - 在 `dsh-git-graph/pages/public/media/{en,zh}/` 为 `commit-diff` 和 `compare-review` 各新增一个 MP4 与一张 WebP 首帧。保留 880 × 528 的演示画面和操作顺序，四段视频与原 GIF 时长相差均不超过 0.01 秒。原 GIF 仍用于指南，原链接不变。

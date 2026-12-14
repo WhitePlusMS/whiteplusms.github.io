@@ -2,7 +2,7 @@
 title: "Why is Git Graph missing from DSH Web?"
 description: "Troubleshoot Git Graph installation, a missing sidebar entry, version mismatches, an empty repository picker and cannot resolve profile bundle in DSH Web."
 updated: "2026-12-14"
-version: "1.0.4"
+version: "1.0.5"
 ---
 
 Check the `web` profile on the machine running DSH Web. Install the scoped package `@whiteplusms/dsh-git-graph` and look for the shorter name `dsh-git-graph` in the sidebar. The two names serve different purposes.
@@ -16,7 +16,13 @@ Check the `web` profile on the machine running DSH Web. Install the scoped packa
 | `git --version` and `pnpm --version` | Whether the Host can find both tools |
 | `dsh plugin --profile web list @whiteplusms/dsh-git-graph` | The installed package and version in the Web profile |
 
-Compare the first two results with the [compatibility table](../install/). Git Graph 1.0.4 supports DSH 0.3.0-rc.1. For DSH 0.2 releases starting with 0.2.2-rc.1, pin Git Graph 1.0.2. Earlier releases fall outside these ranges.
+Check the [installation requirements](../install/). Git Graph 1.0.3 and 1.0.4 require DSH 0.3.0-rc.1. Check the installed version if DSH reports a mismatch. If pnpm delays a new release, install the [GitHub release archive](https://github.com/WhitePlusMS/dsh-git-graph/releases/latest/download/dsh-git-graph.tgz) for Git Graph 1.0.5 or later.
+
+## What if DSH itself fails to start?
+
+Run `dsh plugin --profile web list` first. If DSH 0.2.3-alpha.1 reports a missing Cordis export named `EntryValidationError` before installation, update DSH to a tested version such as 0.2.3-alpha.2 or 0.3.0-rc.1. Once the command lists plugins successfully, run the [install command](../install/).
+
+With some Cordis versions, DSH 0.2.2-alpha.2 can report `agent-preset/invalid` during session creation even without Git Graph. Update to 0.2.2-alpha.3 or a later release candidate and confirm DSH can open a workspace.
 
 ## Installed but missing from the sidebar?
 

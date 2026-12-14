@@ -2,7 +2,7 @@
 title: "DSH 找不到 Git Graph 怎么办？"
 description: "排查 DeepSeek Harness Web 中 Git Graph 安装失败、侧栏没有入口、版本不匹配、工作区无仓库和 cannot resolve profile bundle。"
 updated: "2026-12-14"
-version: "1.0.4"
+version: "1.0.5"
 ---
 
 先在运行 DSH Web 的那台主机上确认插件装进了 `web` 配置。安装时使用完整包名 `@whiteplusms/dsh-git-graph`，打开侧栏时找短名 `dsh-git-graph`。两处名称不同是正常的。
@@ -16,7 +16,13 @@ version: "1.0.4"
 | `git --version` 和 `pnpm --version` | 确认主机能找到 Git 和 pnpm |
 | `dsh plugin --profile web list @whiteplusms/dsh-git-graph` | 查看 Web 配置内的安装结果和版本 |
 
-如果前两项与[版本对照表](../install/)不符，先解决兼容问题。DSH 0.3.0-rc.1 可使用 Git Graph 1.0.4。0.2 系列从 0.2.2-rc.1 起请固定使用 1.0.2。更早版本不在这两组支持范围内。
+先核对[安装要求](../install/)。Git Graph 1.0.3 和 1.0.4 仅支持 DSH 0.3.0-rc.1。若看到版本不兼容提示，请检查实际安装的插件版本。pnpm 可能暂缓选用刚发布的版本，可以使用同一份 [GitHub 正式包](https://github.com/WhitePlusMS/dsh-git-graph/releases/latest/download/dsh-git-graph.tgz) 更新到 1.0.5 或更高版本。
+
+## DSH 自己就无法启动怎么办？
+
+先运行 `dsh plugin --profile web list`。如果 DSH 0.2.3-alpha.1 在安装前就提示 Cordis 缺少 `EntryValidationError`，请先更新 DSH，例如升级到已验证的 0.2.3-alpha.2 或 0.3.0-rc.1。等命令能正常列出插件后，再执行[安装命令](../install/)。
+
+DSH 0.2.2-alpha.2 在部分 Cordis 依赖组合下，未安装插件时也可能出现 `agent-preset/invalid`，无法创建会话。遇到此问题，可更新到 0.2.2-alpha.3 或更新的 RC 版，先确认 DSH 能打开工作区。
 
 ## 已安装，侧栏里还是没有插件？
 

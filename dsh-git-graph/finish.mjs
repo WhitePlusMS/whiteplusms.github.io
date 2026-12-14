@@ -44,11 +44,10 @@ for(const prefix of ['','zh/']){
   descriptions.add(content.description)
   assert(sitemap.includes('<loc>'+url+'</loc>'),path)
   urls.push(url)
-  if(slug==='install'){
-   const table=html.match(/<table class="compat">[\s\S]*?<\/table>/)?.[0] ?? ''
-   for(const pin of ['', '@1.0.2']){
-    assert(table.includes('<code>dsh plugin --profile web add @whiteplusms/dsh-git-graph'+pin+'</code>'),path+pin)
-   }
+  if(!slug || slug==='install'){
+   const command='dsh plugin --profile web add @whiteplusms/dsh-git-graph'
+   assert.equal(html.split('<code>'+command+'</code>').length,2,path)
+   assert(!html.includes(command+'@'),path)
   }
  }
 }

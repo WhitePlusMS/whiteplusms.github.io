@@ -59,9 +59,9 @@ const questions=[
  ['Why don’t I see a teammate’s latest commit?','刷新后为什么看不到同事的提交？',
   'Refresh reads the local repository. Use Fetch from all remotes in Git Graph to update remote references, then check the remote branch. Pull only when you want to integrate the changes.',
   '刷新只会重新读取本地仓库。在 Git Graph 里点「从所有远端获取」，再查看对应的远端分支。需要把这些改动合入当前分支时再拉取。'],
- ['Which Git Graph version works with DSH 0.2?','DSH 0.2 应该装哪个版本？',
-  'For DSH 0.2.x starting at 0.2.2-rc.1, select the 0.2.x command in the installer on this page. It installs Git Graph 1.0.2.',
-  'DSH 0.2 系列从 0.2.2-rc.1 起可安装 Git Graph 1.0.2。在本页安装区选择 0.2.x，再复制对应的命令。']
+ ['Do I need a different plugin for each DSH version?','不同版本的 DSH 需要分别安装吗？',
+  'No. Git Graph 1.0.5 supports DSH 0.2 and 0.3 starting at 0.2.0-rc.1. Use the same install command and restart DSH Web after updating.',
+  '不用。Git Graph 1.0.5 支持 DSH 0.2 和 0.3 系列，最低版本为 0.2.0-rc.1。两者使用同一条安装命令，更新后重启 DSH Web 即可。']
 ]
 const nav=computed(()=>[[base.value+'#features',zh.value?'功能演示':'Features'],[base.value+'install/',zh.value?'使用指南':'Docs'],[base.value+'faq/','FAQ'],[base.value+'changelog/',zh.value?'更新日志':'Changelog']])
 
@@ -110,7 +110,7 @@ const nav=computed(()=>[[base.value+'#features',zh.value?'功能演示':'Feature
  </figure>
 </section>
 <section class="setup" id="install"><div class="wrap split">
- <div><h2>{{zh?'安装 Git Graph':'Install Git Graph'}}</h2><p>{{zh?'先用 dsh --version 核对版本。在装有 Git 和 pnpm 的 DSH Host 上执行命令，然后启动 dsh web。':'Check dsh --version first. Run the command on your DSH Host with Git and pnpm installed, then start dsh web.'}}</p><a :href="base+'install/'" class="link">{{zh?'完整安装指南':'Full install guide'}}<ArrowRight/></a></div>
+ <div><h2>{{zh?'安装 Git Graph':'Install Git Graph'}}</h2><p>{{zh?'在运行 DSH Web 的主机上准备好 Git 和 pnpm。停止 Web 服务，执行安装命令，再运行 dsh web。':'Install Git and pnpm on the DSH Host. Stop DSH Web, run the install command, then start dsh web.'}}</p><a :href="base+'install/'" class="link">{{zh?'完整安装指南':'Full install guide'}}<ArrowRight/></a></div>
  <Install :zh="zh"/>
 </div></section>
 <section class="wrap topics split">
@@ -144,7 +144,7 @@ const nav=computed(()=>[[base.value+'#features',zh.value?'功能演示':'Feature
    <time :datetime="frontmatter.updated">{{zh?'更新于':'Updated'}} {{frontmatter.updated}}</time>
    <a :href="theme.repo+'/tree/v'+frontmatter.version">{{zh?'参考版本':'Documented version'}} {{frontmatter.version}}</a>
   </div>
-  <Install v-if="frontmatter.install" :zh="zh" guide/><Content/>
+  <Install v-if="frontmatter.install" :zh="zh"/><Content/>
   <div class="sources">
    <a :href="theme.repo+'/blob/v'+frontmatter.version+(zh?'/README.zh.md':'/README.md')">{{zh?'版本文档':'Versioned README'}}</a>
    <a :href="theme.repo+'/releases/tag/v'+frontmatter.version">{{zh?'发布记录':'Release notes'}}</a>

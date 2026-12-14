@@ -13,7 +13,7 @@ a:hover,button:hover{color:#1254cd}
 img{max-width:100%;display:block}
 .wrap{width:min(1180px,89%);margin:auto}
 header{position:relative;z-index:4}
-.nav,.brand,.right,nav,.right a,.actions,.actions a,.release,.link,footer a,footer .wrap,.toggle,.feature button,.choices,.terminal,.terminal button{display:flex;align-items:center}
+.nav,.brand,.right,nav,.right a,.actions,.actions a,.release,.link,footer a,footer .wrap,.toggle,.feature button,.terminal,.terminal button{display:flex;align-items:center}
 .nav{justify-content:space-between;height:84px;font-size:16px;font-weight:600}
 .brand{gap:8px;font-size:24px;letter-spacing:-1px;font-weight:800}
 .brand img{width:33px;height:33px}
@@ -127,9 +127,6 @@ h2{font-size:clamp(40px,4.2vw,64px);margin-bottom:30px}
 .topics>div:last-child svg{color:#1767ac;flex:none;width:20px}
 .topics>div:last-child a:hover svg{transform:translateX(3px)}
 .install-box{align-self:center;position:relative}
-.choices{gap:10px;margin-bottom:20px}
-.choices button{padding:8px 16px;font-size:15px;border-radius:22px;background:#fff;font-weight:650}
-.choices [aria-pressed=true]{background:#b2efd6;color:#064834}
 .install-box p{font-size:15px}
 .terminal{padding:17px 19px;gap:14px;border-radius:13px;background:#10191e;color:white;margin:14px 0 4px;font-size:15px;justify-content:space-between}
 .terminal code{overflow-wrap:anywhere;text-wrap:balance}
@@ -159,10 +156,10 @@ footer a:first-child{margin-right:auto}
 .sources{margin-top:44px;border-top:1px solid #dce9ed;padding-top:20px}
 .article .byline a,.article .crumbs a{color:#136657;text-decoration:none}
 .article .byline a:hover,.article .crumbs a:hover{text-decoration:underline}
-.article table:not(.compat){width:100%;table-layout:fixed;line-height:1.65}
-.article table:not(.compat) th{background:#ecfaf7}
-.article table:not(.compat) :is(td,th):first-child{width:38%}
-.article table:not(.compat) td{vertical-align:top}
+.article table{width:100%;table-layout:fixed;line-height:1.65}
+.article table th{background:#ecfaf7}
+.article table :is(td,th):first-child{width:38%}
+.article table td{vertical-align:top}
 .article img{width:auto;max-width:100%;height:auto}
 .article h2{font-family:inherit;font-size:28px;line-height:1.3;letter-spacing:-.035em;margin:42px 0 15px}
 .article p,.article ul,.article ol{margin:16px 0}
@@ -173,13 +170,6 @@ footer a:first-child{margin-right:auto}
 .article img{max-height:640px;object-fit:contain;margin:28px auto}
 .article table{border-collapse:collapse;font-size:16px}
 .article th,.article td{border-bottom:1px solid #dce5ed;padding:12px;text-align:left}
-.article .compat{width:100%;table-layout:fixed;margin-top:28px}
-.compat caption{text-align:left;font-weight:700;font-size:20px;margin-bottom:12px}
-.compat thead{background:#ecfaf7}
-.compat th:first-child{width:36%}
-.compat tbody th{font-weight:500;line-height:1.9}
-.compat td{padding-bottom:25px}
-.compat .terminal{margin:6px 0 0;font-size:14px}
 @media(max-width:1000px){
  .wrap{width:92%}
  nav{gap:20px}
@@ -194,10 +184,6 @@ footer a:first-child{margin-right:auto}
  .feature figure{padding:14px}
 }
 @media(max-width:760px){
- .compat thead{position:absolute;clip-path:inset(50%);width:1px;overflow:hidden}
- .compat tbody,.compat tr,.compat th:first-child,.compat td{display:block;width:100%}
- .article .compat tbody th{background:#ecfaf7;border:0;padding:10px 14px}
- .article .compat td{padding:10px 0 28px}
  .wrap{width:89%}
  .nav{height:68px}
  .brand{font-size:21px;gap:3px}
@@ -250,7 +236,6 @@ footer a:first-child{margin-right:auto}
  footer .wrap{gap:14px;flex-wrap:wrap;font-size:14px}
  footer svg{display:none}
  .terminal{font-size:14px;padding:14px}
- .choices button{font-size:14px;padding:8px 12px}
 }
 @media(max-width:380px){
  .right{gap:12px}

@@ -1,11 +1,11 @@
 # Git Graph by WhitePlusMS
 
-> A visual Git client for the DeepSeek Harness (DSH) Web sidebar. The npm package is @whiteplusms/dsh-git-graph. Users can run Git actions including merge and push in the sidebar. The git_graph tool exposed to the model is read-only. Check the installation guide before choosing a version.
+> A visual Git client for the DeepSeek Harness (DSH) Web sidebar. The npm package is @whiteplusms/dsh-git-graph. Users can run Git actions including merge and push in the sidebar. The git_graph tool exposed to the model is read-only. Install with dsh plugin --profile web add @whiteplusms/dsh-git-graph on supported DSH 0.2 and 0.3 hosts.
 
 ## English guides
 
 - [Git Graph for DeepSeek Harness Web](https://whiteplusms.github.io/dsh-git-graph/)
-- [Installation commands and version matrix](https://whiteplusms.github.io/dsh-git-graph/install/)
+- [Installation and system requirements](https://whiteplusms.github.io/dsh-git-graph/install/)
 - [Read the commit graph and find HEAD](https://whiteplusms.github.io/dsh-git-graph/git-history/)
 - [Checkout, merge, cherry-pick and push](https://whiteplusms.github.io/dsh-git-graph/branches/)
 - [Compare two commits and resume a review](https://whiteplusms.github.io/dsh-git-graph/diff-review/)
@@ -21,7 +21,7 @@
 ## 中文指南
 
 - [DSH Git Graph 官网](https://whiteplusms.github.io/zh/dsh-git-graph/)
-- [安装命令与版本对照](https://whiteplusms.github.io/zh/dsh-git-graph/install/)
+- [安装命令与运行要求](https://whiteplusms.github.io/zh/dsh-git-graph/install/)
 - [查看提交图和定位 HEAD](https://whiteplusms.github.io/zh/dsh-git-graph/git-history/)
 - [检出、合并、拣选与推送](https://whiteplusms.github.io/zh/dsh-git-graph/branches/)
 - [比较提交与恢复审阅进度](https://whiteplusms.github.io/zh/dsh-git-graph/diff-review/)

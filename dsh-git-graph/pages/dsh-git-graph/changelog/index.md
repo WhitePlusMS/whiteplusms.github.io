@@ -2,12 +2,16 @@
 title: Git Graph releases for DSH Web
 description: Find the Git Graph release for DSH 0.3.0-rc.1 or the supported 0.2 series, review changes and verify published archives.
 updated: "2026-12-14"
-version: "1.0.4"
+version: "1.0.5"
 ---
 
-Support for DSH 0.3.0-rc.1 began with Git Graph 1.0.3. For DSH 0.2 releases starting at 0.2.2-rc.1, keep version 1.0.2. [Choose an installation command](../install/).
+Use [one install command](../install/) for all supported DSH versions starting with Git Graph 1.0.5.
 
 [Latest release and checksums](https://github.com/WhitePlusMS/dsh-git-graph/releases/latest) · [npm versions](https://www.npmjs.com/package/@whiteplusms/dsh-git-graph)
+
+## 1.0.5 · December 14, 2026
+
+Restores DSH 0.2 support alongside DSH 0.3. Both use the same plugin package.
 
 ## 1.0.4 · December 14, 2026
 

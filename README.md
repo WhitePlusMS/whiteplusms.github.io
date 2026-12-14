@@ -28,7 +28,7 @@ npm run preview
 - 页面头部的 `updated` 记录实际修改日期。指南的 `version` 指向核对过的 Git Graph 发布标签。自动同步 npm 不会改写指南的核对版本。
 
 - 中英文内容位于 `dsh-git-graph/pages/`，首页和交互组件位于 `dsh-git-graph/.vitepress/theme/`。修改后推送到本站 `main` 即可部署。
-- GitHub Actions 在推送、手动运行和每天北京时间 10:17 定时触发。`sync.mjs` 只读 npm 公开的插件版本信息，更新本次构建中的版本号。工作流不会回写代码。若 DSH 或 Node.js 要求改变，先核对安装指南、版本选择器和 `.vitepress/release.json`，再重新部署。更新日志和演示素材由人工维护。
+- GitHub Actions 在推送、手动运行和每天北京时间 10:17 定时触发。`sync.mjs` 只读 npm 公开的插件版本信息，更新本次构建中的版本号。工作流不会回写代码。若 DSH 或 Node.js 要求改变，先核对安装指南、统一安装命令和 `.vitepress/release.json`，再重新部署。更新日志和演示素材由人工维护。
 - 工作流只部署 `.vitepress/dist/`。本站不依赖插件工作目录，无需插件仓库写权限或 npm 发布凭据。网站构建失败时保留上次部署。
 - 静态站使用 Vue 3 和锁定的 VitePress 2.0.0-alpha.21。升级构建工具后请复查中英文路由、分享信息和静态页面。
 

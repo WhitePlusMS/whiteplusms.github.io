@@ -1,11 +1,10 @@
 <script setup lang="ts">
-import {ref, watch} from 'vue'
+import {ref} from 'vue'
 import {Copy, Check} from 'lucide-vue-next'
 
 const props=defineProps<{command:string; zh:boolean}>()
 const code=ref<HTMLElement>()
 const state=ref<'idle'|'copied'|'manual'>('idle')
-watch(()=>props.command,()=>{state.value='idle'})
 
 async function copy(){
  try{
