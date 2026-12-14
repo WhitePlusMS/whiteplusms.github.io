@@ -26,8 +26,8 @@ nav{gap:36px}
 .home header{position:absolute;top:0;left:0;width:100%}
 .poster{isolation:isolate;position:relative;overflow:clip;text-align:center;background:linear-gradient(0deg,white,transparent 23%),radial-gradient(ellipse at 47% 31%,#fbffff 2%,transparent 54%),linear-gradient(114deg,#c8ffeb 0%,#dcf6ff 43%,#c3e8ff 93%);padding:clamp(120px,9.8vw,158px) 0 46px}
 .poster:before{content:'';position:absolute;inset:0;background-image:linear-gradient(#467f940e 1px,transparent 1px),linear-gradient(90deg,#467f940e 1px,transparent 1px);background-size:34px 34px;z-index:-2;mask-image:linear-gradient(black 60%,transparent 98%)}
-.wires{position:absolute;top:0;left:50%;transform:translateX(-50%);width:100%;height:clamp(720px,58vw,980px);pointer-events:none;z-index:-1}
-.intro{display:flex;align-items:center;flex-direction:column}
+.intro{pointer-events:none;display:flex;align-items:center;flex-direction:column}
+.intro :is(a,button,h1,p){pointer-events:auto}
 .release{gap:8px;font-size:14px;line-height:32px;font-weight:650;padding:0 11px 0 14px;border-radius:30px;background:#ffffffc9;outline:1px solid #20375019}
 .release i{background:#04be79;width:8px;height:8px;border-radius:100%}
 .release svg{width:15px}
@@ -114,12 +114,9 @@ h2{font-size:clamp(40px,4.2vw,64px);margin-bottom:30px}
 .feature .thumbs img{object-fit:cover}
 .feature figure>a{display:grid;place-items:center;min-height:clamp(180px,26vw,384px)}
 @media(prefers-reduced-motion:no-preference){
- .wires path{stroke-dasharray:1450;animation:grow 1.65s ease-out both}
- .wires circle{animation:appear .6s .18s both}
  .preview:not(.expanded){animation:present .55s ease-out both}
  .feature figure>a img,.diff{animation:appear .25s ease-out}
 }
-@keyframes grow{from{stroke-dashoffset:1450}to{stroke-dashoffset:0}}
 @keyframes appear{from{opacity:0}to{opacity:1}}
 @keyframes present{from{transform:translateY(18px);opacity:0}to{transform:translateY(0);opacity:1}}
 .setup{background:#e1f9f2}
@@ -209,9 +206,6 @@ footer a:first-child{margin-right:auto}
  nav.open{display:grid;gap:0;position:absolute;top:62px;left:4%;right:4%;padding:12px 22px;background:white;border-radius:14px;box-shadow:0 12px 44px #10365925}
  nav a{padding:12px}
  .poster{padding:107px 0 35px}
- .wires{width:110%;height:530px}
- .wires path{stroke-width:5px}
- .wires circle{transform-box:fill-box;transform-origin:center;transform:scale(1.7,1)}
  .intro h1{font-size:11.7vw;margin:24px 0 20px}
  .intro p,.zh .intro p{font-size:17px;max-width:78%}
  .actions{gap:10px;margin-top:24px}
