@@ -1,0 +1,9 @@
+# Git Graph by WhitePlusMS
+
+> Git Graph is a Git client for the DeepSeek Harness Web sidebar. Install the scoped package @whiteplusms/dsh-git-graph. User actions in the sidebar can write to Git. The model tool git_graph is read-only.
+
+- [Product](https://whiteplusms.github.io/dsh-git-graph/)
+- [Installation and compatibility](https://whiteplusms.github.io/dsh-git-graph/install/)
+- [中文使用指南](https://whiteplusms.github.io/zh/dsh-git-graph/)
+- [Source code](https://github.com/WhitePlusMS/dsh-git-graph)
+- [Published releases](https://github.com/WhitePlusMS/dsh-git-graph/releases/latest)

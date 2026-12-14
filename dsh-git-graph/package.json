@@ -1,0 +1,23 @@
+{
+  "name": "whiteplusms-git-graph-site",
+  "scripts": {
+    "dev": "vitepress dev",
+    "build": "vitepress build && node finish.mjs",
+    "preview": "vitepress preview",
+    "typecheck": "vue-tsc --noEmit"
+  },
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "5.3.1",
+    "@fontsource-variable/fraunces": "5.3.2",
+    "lucide-vue-next": "1.0.0",
+    "vitepress": "2.0.0-alpha.21",
+    "vue": "3.5.47"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "typescript": "5.9.3",
+    "vue-tsc": "3.4.1"
+  }
+}
