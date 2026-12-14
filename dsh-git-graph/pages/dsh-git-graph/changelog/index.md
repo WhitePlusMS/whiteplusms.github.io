@@ -1,7 +1,11 @@
 ---
-title: Changelog
-description: Git Graph release highlights and version compatibility.
+title: Git Graph releases for DSH Web
+description: Find the Git Graph release for DSH 0.3.0-rc.1 or the supported 0.2 series, review changes and verify published archives.
+updated: "2026-12-14"
+version: "1.0.4"
 ---
+
+Support for DSH 0.3.0-rc.1 began with Git Graph 1.0.3. For DSH 0.2 releases starting at 0.2.2-rc.1, keep version 1.0.2. [Choose an installation command](../install/).
 
 [Latest release and checksums](https://github.com/WhitePlusMS/dsh-git-graph/releases/latest) · [npm versions](https://www.npmjs.com/package/@whiteplusms/dsh-git-graph)
 
@@ -17,4 +21,4 @@ Added support for DSH 0.3.0-rc.1 and Cordis 4.2. [Check the new Node.js requirem
 
 Fixed stash operations, pushes with identical branch and tag names, submodule diffs and review progress across tabs.
 
-[All releases on GitHub](https://github.com/WhitePlusMS/dsh-git-graph/releases)
+[1.0.4 release notes](https://github.com/WhitePlusMS/dsh-git-graph/releases/tag/v1.0.4) · [All releases on GitHub](https://github.com/WhitePlusMS/dsh-git-graph/releases)

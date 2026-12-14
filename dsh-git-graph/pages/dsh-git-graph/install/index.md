@@ -1,5 +1,7 @@
 ---
-title: "Install Git Graph"
+title: "Install Git Graph in DSH Web"
+updated: "2026-12-14"
+version: "1.0.4"
 description: "Install @whiteplusms/dsh-git-graph in DeepSeek Harness Web. Compare DSH and Node.js requirements, copy the matching command and verify the sidebar."
 install: true
 ---
@@ -21,3 +23,9 @@ Run `dsh plugin --profile web list @whiteplusms/dsh-git-graph` to check the inst
 For DSH 0.3.0-rc.1 you can also [download the latest release archive](https://github.com/WhitePlusMS/dsh-git-graph/releases/latest/download/dsh-git-graph.tgz) and install it using `dsh plugin --profile web add ./dsh-git-graph.tgz`.
 
 To uninstall, stop the profile and run `dsh plugin --profile web remove @whiteplusms/dsh-git-graph`.
+
+## What if the sidebar entry is missing?
+
+Check the installed version on the machine running Web. If the package is listed, restart Web and select a workspace. For `cannot resolve profile bundle`, [check the installation path and profile](../troubleshooting/).
+
+[Check permissions](../permissions/) · [See release changes](../changelog/)

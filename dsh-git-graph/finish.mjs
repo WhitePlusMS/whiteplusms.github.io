@@ -4,15 +4,38 @@ const dist='.vitepress/dist/'
 copyFileSync('../index.html',dist+'index.html')
 const sitemap=readFileSync(dist+'sitemap.xml','utf8')
 const urls=[]
+const titles=new Set()
+const descriptions=new Set()
+const slugs=['','install','git-history','branches','diff-review','repositories','comparison','faq','changelog','ai-code-review','git-plugins','permissions','troubleshooting']
+const llms=readFileSync(dist+'llms.txt','utf8')
 for(const prefix of ['','zh/']){
- for(const slug of ['','install/','git-history/','branches/','diff-review/','repositories/','comparison/','faq/','changelog/']){
-  const path=prefix+'dsh-git-graph/'+slug
+ for(const slug of slugs){
+  const path=prefix+'dsh-git-graph/'+(slug?slug+'/':'')
   const html=readFileSync(dist+path+'index.html','utf8')
-  assert(html.includes('<h1') && html.includes('rel="canonical"') && html.includes('application/ld+json'),path)
   const url='https://whiteplusms.github.io/'+path
+  assert.equal(html.match(/<h1\b/g)?.length,1,path)
+  assert(html.includes('rel="canonical" href="'+url+'"'),path)
+  assert(llms.includes('('+url+')'),path)
+  const schemas=[...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(match=>JSON.parse(match[1]))
+  const [content,crumbs]=schemas
+  assert.equal(content.url,url)
+  assert.equal(content['@type'],slug?'TechArticle':'SoftwareApplication')
+  assert.equal(content.author.name,'WhitePlusMS')
+  assert.match(content.dateModified,/^\d{4}-\d{2}-\d{2}$/)
+  assert(html.includes('datetime="'+content.dateModified+'"'),path)
+  if(slug){
+   assert.equal(crumbs['@type'],'BreadcrumbList')
+   assert.equal(crumbs.itemListElement[1].item,url)
+   assert(html.includes('href="'+content.citation+'"'),path)
+  }
+  const title=html.match(/<title>(.*?)<\/title>/)?.[1]
+  assert(title && !titles.has(title),path)
+  titles.add(title)
+  assert(content.description && !descriptions.has(content.description),path)
+  descriptions.add(content.description)
   assert(sitemap.includes('<loc>'+url+'</loc>'),path)
   urls.push(url)
-  if(slug==='install/'){
+  if(slug==='install'){
    const table=html.match(/<table class="compat">[\s\S]*?<\/table>/)?.[0] ?? ''
    for(const pin of ['', '@1.0.2']){
     assert(table.includes('<code>dsh plugin --profile web add @whiteplusms/dsh-git-graph'+pin+'</code>'),path+pin)
@@ -20,5 +43,7 @@ for(const prefix of ['','zh/']){
   }
  }
 }
+assert.equal(sitemap.match(/<loc>/g)?.length,urls.length)
+console.log('Verified',urls.length,'bilingual pages')
 writeFileSync(dist+'sitemap.txt',urls.join('\n')+'\n')
 for(const file of ['robots.txt','icon.svg','llms.txt','404.html']) assert(existsSync(dist+file),file)

@@ -1,14 +1,27 @@
 ---
-title: "Multiple repositories"
-description: "Switch between Git worktrees and initialized submodules inside DSH Web."
+title: "Switch repositories and submodules in DSH"
+description: "Find Git worktrees in a DeepSeek Harness workspace, distinguish identical names by path, add nested projects and restore hidden repositories."
+updated: "2026-12-14"
+version: "1.0.4"
 ---
 
-## Distinguish identical names
+Click the repository name in the Git Graph toolbar. Set **Scan depth**, select **Scan repositories** and choose a path. The graph, file list and subsequent Git actions now target the selected repository.
 
-Click the repository name in the toolbar. Set **Scan depth** and select **Scan repositories**. Choose by path when both `api/atlas` and `web/atlas` are named atlas. Check the active repository before running a Git action.
+## What if both projects are named atlas?
 
-![Choosing between two atlas repositories by path](/media/en/repositories.png)
+Look for `api/atlas` and `web/atlas`. To review frontend work, choose `web/atlas`, then check the branch and most recent commit. Both projects can have a branch named `main` with different histories.
 
-## Add a nested project
+![The repository picker distinguishes api/atlas from web/atlas](/media/en/repositories.png)
 
-The scan stops at a worktree root. Add an independent nested repository by its workspace-relative root path. An uninitialized submodule stays disabled until you initialize it and refresh.
+## Why is a project missing?
+
+| Situation | Next step |
+| --- | --- |
+| A project sits deeper in the directory tree | Increase the scan depth and scan again |
+| An independent repository sits inside a worktree | Scanning stops at worktree roots. Add the repository by its root path relative to the workspace |
+| A submodule is disabled | Initialize it with Git and refresh |
+| A repository was removed from the list | Add its path again or restore the main repository |
+
+Removing an entry hides it in the picker. Scanning again preserves that choice.
+
+[Inspect this repository’s history](../git-history/) · [Check the target of a Git action](../permissions/)

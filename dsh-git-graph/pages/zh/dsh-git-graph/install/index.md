@@ -1,5 +1,7 @@
 ---
-title: "安装 Git Graph"
+title: "在 DSH Web 安装 Git Graph"
+updated: "2026-12-14"
+version: "1.0.4"
 description: "在 DeepSeek Harness Web 中安装 @whiteplusms/dsh-git-graph。对照 DSH 和 Node.js 版本复制安装命令，打开侧栏并验证、更新或卸载插件。"
 install: true
 ---
@@ -21,3 +23,9 @@ install: true
 DSH 0.3.0-rc.1 也可以[下载最新正式包](https://github.com/WhitePlusMS/dsh-git-graph/releases/latest/download/dsh-git-graph.tgz)，在下载目录执行 `dsh plugin --profile web add ./dsh-git-graph.tgz`。
 
 卸载时，停止 Web 配置后运行 `dsh plugin --profile web remove @whiteplusms/dsh-git-graph`。
+
+## 安装后没有入口怎么办？
+
+在启动 Web 的同一台主机上查询安装结果。如果列表里有对应版本，先重启 Web 并选择工作区。若看到 `cannot resolve profile bundle`，请按照[安装排错指南](../troubleshooting/)检查安装位置和配置。
+
+[核对侧栏与模型权限](../permissions/) · [查看版本变化](../changelog/)

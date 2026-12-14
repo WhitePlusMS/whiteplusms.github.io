@@ -1,5 +1,14 @@
 # 网站更新说明
 
+## 2026-12-14 · 双语专题、来源核对与搜索优化
+
+- 改写 `dsh-git-graph/pages/{,zh/}dsh-git-graph/` 下的首页、安装、提交历史、分支、差异审阅、多仓库、VS Code 迁移、FAQ 与更新日志。补充实际操作步骤、限制、异常处理及相邻指南链接。保留旧入口与安装命令。
+- 新建同目录下的 `ai-code-review`、`git-plugins`、`troubleshooting`、`permissions` 双语专题。用示例说明怎样审查多次提交，按公开说明对比四款 DSH 插件，区分侧栏写操作、模型只读工具与其他授权。对比文中标注了维护者身份、比较依据和实测范围。
+- 更新 `dsh-git-graph/.vitepress/theme/Layout.vue`、`style.css`，新增首页专题入口、指南面包屑、文档时间、作者、参考版本与反馈入口。宽屏侧栏可滚动，手机采用两列折叠目录。实机演示注明素材版本。
+- 修改 `dsh-git-graph/.vitepress/config.ts`，完善 SoftwareApplication、TechArticle 和 BreadcrumbList 的作者、时间、主题与版本依据。更新 `pages/public/llms.txt` 和 `finish.mjs`，从 18 页扩展到 26 页，构建时检查唯一标题和摘要、规范网址、结构化数据、指南来源、目录及两种地图。
+- 修改 `README.md` 记录维护方式。在 `.gitignore` 排除 `local-reports/`，将第三方目录核对清单、推广草稿和可验证的目录修订补丁留在本机，避免把工作材料部署成网页。未向站方发消息或发起外部 PR。
+- 通过类型检查、生产构建、70 个站内目标核对、26 页四种宽度检查、专题导航、手机目录、语言切换、图谱及安装复制测试。插件项目、发布工作流和 npm 包未变更。
+
 ## 2026-12-14 · 站点地图提交与备用格式
 
 - Google Search Console 和 Bing Webmaster Tools 均已验证根站点，分别提交 `sitemap.xml`。Bing 报告成功处理并发现 18 个网址。Google 实时测试可以访问 XML，初次地图报告仍显示抓取失败，中文产品首页已加入优先抓取队列。发现网址和请求抓取不代表已被收录。

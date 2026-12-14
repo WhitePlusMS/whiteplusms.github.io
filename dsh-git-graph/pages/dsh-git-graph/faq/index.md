@@ -1,24 +1,32 @@
 ---
-title: Common questions
-description: Troubleshoot Git Graph installation, permissions, remotes, stash and archive limits.
+title: "Git Graph for DSH Web FAQ"
+description: "Answers about Git Graph installation, API keys, remote changes, file review progress, stashes, tag downloads and archive limits in DSH Web."
+updated: "2026-12-14"
+version: "1.0.4"
 ---
 
-## Do I need a model API key?
+Git Graph uses Git on the DSH Host. You can inspect history without a model API key. If setup fails, check the DSH version, Web profile and package name on that host before looking at workspace settings.
 
-No. The sidebar uses Git on the Host directly. The model tool `git_graph` reads history, refs and status only. User actions such as merge, checkout and push can modify the repository.
+## Why does the sidebar omit @whiteplusms?
 
-## Why is a new remote commit missing?
+npm uses `@whiteplusms/dsh-git-graph`. The sidebar shows `dsh-git-graph`. If that entry is missing, [check the Web profile](../troubleshooting/).
 
-Refresh only rereads local state. Fetch from the toolbar to retrieve remote updates. [Branch operations](../branches/)
+## Can the model push changes through Git Graph?
 
-## Why is Pop Stash missing?
+The `git_graph` model tool can only query Git. A user can check out, merge and push from the sidebar. Other tools have their own permissions. [Check the action table](../permissions/).
 
-With reftable ref storage you can apply a stash or copy its name or hash. Use Git directly to pop or drop the entry or create a branch from it.
+## Why is a new remote commit missing after a refresh?
 
-## How big can a tag archive be?
+Refresh rereads local state. Fetch from the toolbar to update remote refs. To integrate the changes, [pull into your current branch](../branches/).
 
-Right-click a tag to download a ZIP or TAR archive. Each archive is limited to 8 MiB, with up to two generated at once per Host service.
+## Why are filenames bold again?
 
-## Where is the plugin?
+Bold means pending. Reopen an unfinished review in the same browser, repository and comparison direction. Reading every file or ending the review clears progress. [Walk through an example](../ai-code-review/).
 
-Check that the Web profile matches the installation profile. If you see `cannot resolve profile bundle` after moving a local package, stop the profile, [reinstall](../install/) and restart.
+## How do I include new files, and why is Pop Stash missing?
+
+Right-click **Uncommitted changes**, save a stash and select **Include Untracked**. Apply it to keep the original entry. With `reftable` ref storage, the sidebar supports applying a stash and copying its name or hash. Use Git directly to pop or drop it or create a branch from it.
+
+## Can I download the source at a tag?
+
+Right-click the tag to create a ZIP or TAR archive. Each archive is limited to 8 MiB, with up to two generated concurrently per Host service. For an installable plugin, use the [release package](../install/).

@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import type {ProductSite} from "./types"
-import {computed,ref,onMounted} from 'vue'
+import {computed,ref,onMounted,watch} from 'vue'
 import {useData,useRouter} from 'vitepress'
-import {ArrowRight,ArrowUpRight,Download,Globe,Menu,X,ChevronRight,BookOpen} from 'lucide-vue-next'
+import {ArrowRight,ArrowUpRight,Download,Globe,Menu,X,ChevronRight,ChevronDown,BookOpen} from 'lucide-vue-next'
 import Graph from './Graph.vue'
 import Branches from './Branches.vue'
 import Install from './Install.vue'
@@ -22,9 +22,20 @@ const langPath=computed(()=>{
   return zh.value?path.slice(3):'/zh'+path
 })
 const menu=ref(false),active=ref(0)
-const docs=[
- ['install','Installation','安装指南'],['git-history','Commit history','提交历史'],['branches','Branch operations','分支操作'],['diff-review','Diff & review','差异与审阅'],['repositories','Repositories','多仓库'],['comparison','VS Code comparison','与 VS Code 对比'],['faq','FAQ','常见问题'],['changelog','Changelog','更新日志']
+const contentsOpen=ref(false)
+watch(requestedPath,()=>{contentsOpen.value=false;menu.value=false})
+const topics=[
+ ['ai-code-review','AI code review','审查 AI 改动','Review an agent’s work across several commits','AI 连续提交了几次，怎样一起审查？'],
+ ['git-plugins','Git plugins','Git 插件对比','Compare four Git plugins for DSH','四款 DSH Git 插件怎么选？'],
+ ['troubleshooting','Troubleshooting','安装排错','Find a missing sidebar entry','安装后为什么看不到侧栏入口？'],
+ ['permissions','Permissions','操作权限','Check which actions can change your repository','哪些操作会修改仓库？']
 ]
+const docs=[
+ ['install','Installation','安装指南'],['git-history','Commit history','提交历史'],['branches','Branch operations','分支操作'],
+ ['diff-review','Diff & review','差异与审阅'],['repositories','Repositories','多仓库'],...topics,
+ ['comparison','From VS Code','从 VS Code 迁移'],['faq','FAQ','常见问题'],['changelog','Changelog','更新日志']
+]
+const currentGuide=computed(()=>docs.find(([slug])=>page.value.relativePath.endsWith('/'+slug+'/index.md')))
 const demos=[
  ['commit-diff.gif','Explore commit history','浏览提交历史','Follow a branch to its tip. Open a commit and switch from the changed lines to the full file at that revision.','沿分支定位到最新提交，点开文件查看改动行，也能切换到该版本的完整原文。','git-history'],
  ['compare-review.gif','Review a diff','逐个审阅文件','Pick two commits. Open each file to mark it reviewed, then return to the same comparison to continue.','选择两次提交，逐个打开文件标为已阅。下次按相同方向打开比较，就能接着上次的进度。','diff-review'],
@@ -77,13 +88,21 @@ const nav=computed(()=>[[base.value+'#features',zh.value?'功能演示':'Feature
   <div class="thumbs">
    <button v-for="(d,i) in demos" :key="d[0]" :aria-label="d[zh?2:1]" :aria-pressed="i===active" @click="active=i"><img :src="'/media/'+(zh?'zh':'en')+'/'+d[0]" alt="" loading="lazy"></button>
   </div>
-  <figcaption><a :href="'/media/'+(zh?'zh':'en')+'/'+demos[active][0]" target="_blank" rel="noopener">{{zh?'DSH Web 实机演示 · 点击查看原图':'DSH Web · Open full size'}} ↗</a></figcaption>
+  <figcaption><a :href="'/media/'+(zh?'zh':'en')+'/'+demos[active][0]" target="_blank" rel="noopener">{{zh?'Git Graph 1.0.0 实机演示 · 查看原图':'Git Graph 1.0.0 in DSH Web · Open full size'}} ↗</a></figcaption>
  </figure>
 </section>
 <section class="setup" id="install"><div class="wrap split">
  <div><h2>{{zh?'安装 Git Graph':'Install Git Graph'}}</h2><p>{{zh?'先用 dsh --version 核对版本。在装有 Git 和 pnpm 的 DSH Host 上执行命令，然后启动 dsh web。':'Check dsh --version first. Run the command on your DSH Host with Git and pnpm installed, then start dsh web.'}}</p><a :href="base+'install/'" class="link">{{zh?'完整安装指南':'Full install guide'}}<ArrowRight/></a></div>
  <Install :zh="zh"/>
 </div></section>
+<section class="wrap topics split">
+ <div><h2>{{zh?'使用指南':'Practical guides'}}</h2>
+  <a class="link" :href="base+'comparison/'">{{zh?'从 VS Code 迁移':'Moving from VS Code'}} <ArrowRight/></a>
+ </div>
+ <div>
+  <a v-for="topic in topics" :key="topic[0]" :href="base+topic[0]+'/'">{{topic[zh?4:3]}} <ArrowRight aria-hidden="true"/></a>
+ </div>
+</section>
 <section class="wrap questions split">
  <div><h2>{{zh?'常见问题':'FAQ'}}</h2><a class="link" :href="base+'faq/'">{{zh?'更多问题':'All questions'}}<ArrowRight/></a></div>
  <div><details v-for="q in questions" :key="q[0]"><summary>{{q[zh?1:0]}}</summary><p>{{q[zh?3:2]}}</p></details></div>
@@ -91,9 +110,30 @@ const nav=computed(()=>[[base.value+'#features',zh.value?'功能演示':'Feature
 </main>
 <main v-else-if="page.isNotFound" class="wrap article"><h1>404</h1><a class="link" href="/dsh-git-graph/">Git Graph <ArrowRight/></a></main>
 <main v-else class="wrap guide">
- <aside><a v-for="d in docs" :key="d[0]" :href="base+d[0]+'/'" :aria-current="page.relativePath.endsWith('/'+d[0]+'/index.md')?'page':undefined">{{d[zh?2:1]}}</a></aside>
- <article class="article"><h1>{{frontmatter.title}}</h1><Install v-if="frontmatter.install" :zh="zh" guide/><Content/></article>
+ <aside :aria-label="zh?'指南目录':'Guide contents'" @keydown.esc="contentsOpen=false">
+  <button class="toc-toggle" :aria-expanded="contentsOpen" aria-controls="guide-links" @click="contentsOpen=!contentsOpen">
+   <BookOpen aria-hidden="true"/>{{zh?'指南目录':'Guide contents'}}<ChevronDown aria-hidden="true"/>
+  </button>
+  <div id="guide-links" :class="{open:contentsOpen}">
+   <a v-for="d in docs" :key="d[0]" :href="base+d[0]+'/'" :aria-current="currentGuide===d?'page':undefined" @click="contentsOpen=false">{{d[zh?2:1]}}</a>
+  </div>
+ </aside>
+ <article class="article">
+  <div class="crumbs" role="navigation" :aria-label="zh?'面包屑导航':'Breadcrumb'"><a :href="base">Git Graph</a><ChevronRight aria-hidden="true"/>{{currentGuide?.[zh?2:1]}}</div>
+  <h1>{{frontmatter.title}}</h1>
+  <div class="byline">
+   <a href="https://github.com/WhitePlusMS" rel="author">WhitePlusMS</a>
+   <time :datetime="frontmatter.updated">{{zh?'更新于':'Updated'}} {{frontmatter.updated}}</time>
+   <a :href="theme.repo+'/tree/v'+frontmatter.version">{{zh?'参考版本':'Documented version'}} {{frontmatter.version}}</a>
+  </div>
+  <Install v-if="frontmatter.install" :zh="zh" guide/><Content/>
+  <div class="sources">
+   <a :href="theme.repo+'/blob/v'+frontmatter.version+(zh?'/README.zh.md':'/README.md')">{{zh?'版本文档':'Versioned README'}}</a>
+   <a :href="theme.repo+'/releases/tag/v'+frontmatter.version">{{zh?'发布记录':'Release notes'}}</a>
+   <a :href="theme.repo+'/issues'">{{zh?'反馈问题':'Report an issue'}}</a>
+  </div>
+ </article>
 </main>
-<footer><div class="wrap"><a href="https://github.com/WhitePlusMS">© WhitePlusMS</a><a :href="theme.repo">GitHub <ArrowUpRight/></a><a href="https://www.npmjs.com/package/@whiteplusms/dsh-git-graph">npm <ArrowUpRight/></a><a href="/plugin-license.txt">MIT</a></div></footer>
+<footer><div class="wrap"><a href="https://github.com/WhitePlusMS">© WhitePlusMS</a><time v-if="frontmatter.home" :datetime="frontmatter.updated">{{zh?'更新于':'Updated'}} {{frontmatter.updated}}</time><a :href="theme.repo">GitHub <ArrowUpRight/></a><a href="https://www.npmjs.com/package/@whiteplusms/dsh-git-graph">npm <ArrowUpRight/></a><a href="/plugin-license.txt">MIT</a></div></footer>
 </div>
 </template>

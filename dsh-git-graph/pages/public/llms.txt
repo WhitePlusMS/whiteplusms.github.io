@@ -1,10 +1,42 @@
 # Git Graph by WhitePlusMS
 
-> Git Graph is a Git client for the DeepSeek Harness Web sidebar. Install the scoped package @whiteplusms/dsh-git-graph. User actions in the sidebar can write to Git. The model tool git_graph is read-only.
+> A visual Git client for the DeepSeek Harness (DSH) Web sidebar. The npm package is @whiteplusms/dsh-git-graph. Users can run Git actions including merge and push in the sidebar. The git_graph tool exposed to the model is read-only. Check the installation guide before choosing a version.
 
-- [Product](https://whiteplusms.github.io/dsh-git-graph/)
-- [Installation and compatibility](https://whiteplusms.github.io/dsh-git-graph/install/)
-- [中文官网](https://whiteplusms.github.io/zh/dsh-git-graph/)
-- [中文安装指南与版本对照](https://whiteplusms.github.io/zh/dsh-git-graph/install/)
-- [Source code](https://github.com/WhitePlusMS/dsh-git-graph)
-- [Published releases](https://github.com/WhitePlusMS/dsh-git-graph/releases/latest)
+## English guides
+
+- [Git Graph for DeepSeek Harness Web](https://whiteplusms.github.io/dsh-git-graph/)
+- [Installation commands and version matrix](https://whiteplusms.github.io/dsh-git-graph/install/)
+- [Read the commit graph and find HEAD](https://whiteplusms.github.io/dsh-git-graph/git-history/)
+- [Checkout, merge, cherry-pick and push](https://whiteplusms.github.io/dsh-git-graph/branches/)
+- [Compare two commits and resume a review](https://whiteplusms.github.io/dsh-git-graph/diff-review/)
+- [Switch repositories and submodules](https://whiteplusms.github.io/dsh-git-graph/repositories/)
+- [Review AI edits across several commits](https://whiteplusms.github.io/dsh-git-graph/ai-code-review/)
+- [Compare four DSH Git plugins by task](https://whiteplusms.github.io/dsh-git-graph/git-plugins/)
+- [Troubleshoot a missing sidebar entry](https://whiteplusms.github.io/dsh-git-graph/troubleshooting/)
+- [Sidebar actions and read-only model queries](https://whiteplusms.github.io/dsh-git-graph/permissions/)
+- [Move from VS Code Git Graph to DSH](https://whiteplusms.github.io/dsh-git-graph/comparison/)
+- [FAQ on API keys, stash and archives](https://whiteplusms.github.io/dsh-git-graph/faq/)
+- [Release history and DSH compatibility](https://whiteplusms.github.io/dsh-git-graph/changelog/)
+
+## 中文指南
+
+- [DSH Git Graph 官网](https://whiteplusms.github.io/zh/dsh-git-graph/)
+- [安装命令与版本对照](https://whiteplusms.github.io/zh/dsh-git-graph/install/)
+- [查看提交图和定位 HEAD](https://whiteplusms.github.io/zh/dsh-git-graph/git-history/)
+- [检出、合并、拣选与推送](https://whiteplusms.github.io/zh/dsh-git-graph/branches/)
+- [比较提交与恢复审阅进度](https://whiteplusms.github.io/zh/dsh-git-graph/diff-review/)
+- [多仓库与子模块](https://whiteplusms.github.io/zh/dsh-git-graph/repositories/)
+- [审查 AI 多次提交的改动](https://whiteplusms.github.io/zh/dsh-git-graph/ai-code-review/)
+- [按任务对比四款 DSH Git 插件](https://whiteplusms.github.io/zh/dsh-git-graph/git-plugins/)
+- [侧栏入口与安装排错](https://whiteplusms.github.io/zh/dsh-git-graph/troubleshooting/)
+- [侧栏操作与模型查询权限](https://whiteplusms.github.io/zh/dsh-git-graph/permissions/)
+- [从 VS Code Git Graph 迁移](https://whiteplusms.github.io/zh/dsh-git-graph/comparison/)
+- [API Key、Stash 与归档常见问题](https://whiteplusms.github.io/zh/dsh-git-graph/faq/)
+- [版本记录和 DSH 兼容性](https://whiteplusms.github.io/zh/dsh-git-graph/changelog/)
+
+## Primary sources
+
+- [Plugin source and README](https://github.com/WhitePlusMS/dsh-git-graph)
+- [Release assets and checksums](https://github.com/WhitePlusMS/dsh-git-graph/releases/latest)
+- [Published npm package](https://www.npmjs.com/package/@whiteplusms/dsh-git-graph)
+- [Issue tracker](https://github.com/WhitePlusMS/dsh-git-graph/issues)

@@ -1,18 +1,34 @@
 ---
-title: "Branch operations"
-description: "Check out a branch, merge into main or cherry-pick a fix in DSH."
+title: "Create, switch and merge Git branches in DSH"
+description: "Check out the receiving branch, merge a feature into main, cherry-pick a single fix and choose between fetch, pull and push in DeepSeek Harness Web."
+updated: "2026-12-14"
+version: "1.0.4"
 ---
 
-## Merge into main
+Check out the branch that should receive the changes, then right-click the source branch. To merge `time-labels` into `main`, make sure `main` is checked out. Filtering the graph to show `main` leaves your checkout unchanged.
 
-Suppose you need the changes from `time-labels` on `main`. Check your uncommitted changes first. Double-click the local `main` label to check it out. Right-click `time-labels` and select **Merge into current branch…**. Check the destination before confirming. A fast-forward moves the branch directly, even with **No Commit** selected.
+## How do I start a branch at an older commit?
 
-![Merging time-labels into main](/media/en/merge-direction.png)
+Right-click the commit in [history](../git-history/), choose **Create Branch…** and enter a name. Check your current branch and double-click the new local label if you need to switch. Checking out the commit directly puts you in detached HEAD state.
 
-## Take just one fix
+## Which way does the merge go?
 
-Right-click the commit and choose cherry-pick. If conflicts occur, resolve and stage the files with Git, then refresh. The available actions depend on Git’s in-progress operation.
+1. Check the active repository and local changes. [Stash your work](../faq/) if you need to set it aside.
+2. Check out local `main`. Right-click `time-labels` and choose **Merge into current branch…**.
+3. Verify the source and destination. **No Commit** lets you inspect a pending merge before committing. A fast-forward still moves the branch directly.
 
-## Fetch, pull and push
+![The dialog shows time-labels as the source and main as the receiving branch](/media/en/merge-direction.png)
 
-Fetch from the toolbar to update remote refs. Right-click a remote-tracking branch to pull into the current branch. To push, right-click the local branch and verify the destination remote.
+## What if I need one fix?
+
+Right-click its commit and select **Cherry Pick…**. If conflicts occur, resolve the files in the worktree, stage the resolutions with Git and refresh the graph. Continue or abort if Git still records an operation in progress.
+
+## When should I fetch, pull or push?
+
+| Goal | Where to start |
+| --- | --- |
+| See recent remote updates | Fetch from all remotes in the toolbar |
+| Integrate remote changes into the checked-out branch | Right-click the remote-tracking branch and pull |
+| Publish local changes | Right-click the local branch, choose push and verify the destination remote |
+
+[Review a comparison](../diff-review/) · [Local and remote effects](../permissions/)

@@ -123,6 +123,11 @@ h2{font-size:clamp(40px,4.2vw,64px);margin-bottom:30px}
 @keyframes appear{from{opacity:0}to{opacity:1}}
 @keyframes present{from{transform:translateY(18px);opacity:0}to{transform:translateY(0);opacity:1}}
 .setup{background:#e1f9f2}
+.topics{border-bottom:1px solid #dce9ed}
+.topics>div:last-child a{display:flex;align-items:center;justify-content:space-between;gap:18px;font-weight:600;font-size:20px;line-height:1.4;padding:19px 0}
+.topics>div:last-child a+a{border-top:1px solid #dce9ed}
+.topics>div:last-child svg{color:#1767ac;flex:none;width:20px}
+.topics>div:last-child a:hover svg{transform:translateX(3px)}
 .install-box{align-self:center;position:relative}
 .choices{gap:10px;margin-bottom:20px}
 .choices button{padding:8px 16px;font-size:15px;border-radius:22px;background:#fff;font-weight:650}
@@ -143,11 +148,24 @@ footer a{gap:5px}
 footer a:hover{color:#9cf7ce}
 footer a:first-child{margin-right:auto}
 .guide{display:grid;grid-template-columns:215px minmax(0,760px);gap:8%;padding-top:65px;min-height:80vh}
-.guide aside{display:flex;flex-direction:column;align-self:start;position:sticky;top:30px}
-.guide aside a{padding:9px 14px;border-radius:9px}
+.guide aside{display:flex;flex-direction:column;align-self:start;position:sticky;top:30px;max-height:calc(100vh - 60px);overflow:auto}
+.toc-toggle{display:none}
+.guide aside a{display:block;padding:9px 14px;border-radius:9px}
 .guide [aria-current]{background:#d9f9ef;color:#005740;font-weight:650}
 .article{padding-bottom:100px;font-size:18px;overflow-wrap:anywhere}
-.article h1{font-size:clamp(44px,5vw,72px);margin-bottom:34px}
+.article h1{font-size:clamp(40px,4.1vw,62px);margin-bottom:20px;text-wrap:balance}
+.crumbs,.byline,.sources{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;color:#486070;font-size:14px}
+.crumbs{gap:6px;margin:8px 0 20px;font-weight:600}
+.crumbs svg{width:15px}
+.byline{border-bottom:1px solid #dce9ed;padding-bottom:20px;margin-bottom:26px}
+.sources{margin-top:44px;border-top:1px solid #dce9ed;padding-top:20px}
+.article .byline a,.article .crumbs a{color:#136657;text-decoration:none}
+.article .byline a:hover,.article .crumbs a:hover{text-decoration:underline}
+.article table:not(.compat){width:100%;table-layout:fixed;line-height:1.65}
+.article table:not(.compat) th{background:#ecfaf7}
+.article table:not(.compat) :is(td,th):first-child{width:38%}
+.article table:not(.compat) td{vertical-align:top}
+.article img{width:auto;max-width:100%;height:auto}
 .article h2{font-family:inherit;font-size:28px;line-height:1.3;letter-spacing:-.035em;margin:42px 0 15px}
 .article p,.article ul,.article ol{margin:16px 0}
 .article li+li{margin-top:10px}
@@ -219,9 +237,19 @@ footer a:first-child{margin-right:auto}
  .split>div+div,.feature figure{margin-top:35px}
  h2{font-size:39px;margin-bottom:20px}
  .guide{padding-top:20px}
- .guide aside{position:static;flex-direction:row;overflow:auto;font-size:15px;white-space:nowrap;margin-bottom:34px;padding-bottom:7px}
+ .guide aside{position:static;max-height:none;font-size:15px;margin-bottom:25px}
+ .toc-toggle{display:flex;align-items:center;gap:10px;font-weight:600;padding:12px 14px;background:#ecfaf7;border-radius:9px;color:#075647}
+ .toc-toggle svg{width:18px;height:18px}
+ .toc-toggle svg:last-child{margin-left:auto}
+ .toc-toggle[aria-expanded=true] svg:last-child{transform:rotate(180deg)}
+ #guide-links{display:none}
+ #guide-links.open{display:grid;grid-template-columns:1fr 1fr;padding-top:8px}
+ .guide aside a{padding:10px 8px;overflow-wrap:anywhere}
  .article{font-size:17px;padding-bottom:0}
- .article h1{font-size:41px}
+ .article h1{font-size:clamp(31px,8.3vw,41px);line-height:1.13}
+ .topics>div:last-child a{font-size:17px}
+ .byline{column-gap:13px}
+ footer time{order:2;flex-basis:100%}
  .article h2{font-size:23px}
  .article th,.article td{padding:7px;font-size:14px}
  footer .wrap{gap:14px;flex-wrap:wrap;font-size:14px}
