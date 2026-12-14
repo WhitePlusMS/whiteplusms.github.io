@@ -8,10 +8,10 @@ import Branches from './Branches.vue'
 import Install from './Install.vue'
 
 const {theme,page,frontmatter}=useData<ProductSite>()
-const zh=computed(()=>page.value.relativePath.startsWith('zh/'))
+const requestedPath=ref('/'+page.value.relativePath.replace(/index\.md$/,''))
+const zh=computed(()=>requestedPath.value.startsWith('/zh/'))
 const base=computed(()=>zh.value?'/zh/dsh-git-graph/':'/dsh-git-graph/')
 const router=useRouter()
-const requestedPath=ref('/'+page.value.relativePath.replace(/index\.md$/,''))
 onMounted(()=>{
   // The address changes before the next Markdown module finishes loading.
   router.onBeforePageLoad=href=>{requestedPath.value=new URL(href,location.href).pathname}
@@ -19,7 +19,7 @@ onMounted(()=>{
 const langPath=computed(()=>{
   if(page.value.isNotFound) return '/dsh-git-graph/'
   const path=requestedPath.value
-  return path.startsWith('/zh/')?path.slice(3):'/zh'+path
+  return zh.value?path.slice(3):'/zh'+path
 })
 const menu=ref(false),active=ref(0)
 const docs=[
