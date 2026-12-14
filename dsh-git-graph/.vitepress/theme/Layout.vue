@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type {ProductSite} from "./types"
-import {computed,ref} from 'vue'
-import {useData} from 'vitepress'
+import {computed,ref,onMounted} from 'vue'
+import {useData,useRouter} from 'vitepress'
 import {ArrowRight,ArrowUpRight,Download,Globe,Menu,X,ChevronRight,BookOpen} from 'lucide-vue-next'
 import Graph from './Graph.vue'
 import Branches from './Branches.vue'
@@ -10,7 +10,17 @@ import Install from './Install.vue'
 const {theme,page,frontmatter}=useData<ProductSite>()
 const zh=computed(()=>page.value.relativePath.startsWith('zh/'))
 const base=computed(()=>zh.value?'/zh/dsh-git-graph/':'/dsh-git-graph/')
-const langPath=computed(()=>page.value.isNotFound?'/dsh-git-graph/':(zh.value?'/':'/zh/')+page.value.relativePath.replace(/^zh\//,'').replace(/index\.md$/,''))
+const router=useRouter()
+const requestedPath=ref('/'+page.value.relativePath.replace(/index\.md$/,''))
+onMounted(()=>{
+  // The address changes before the next Markdown module finishes loading.
+  router.onBeforePageLoad=href=>{requestedPath.value=new URL(href,location.href).pathname}
+})
+const langPath=computed(()=>{
+  if(page.value.isNotFound) return '/dsh-git-graph/'
+  const path=requestedPath.value
+  return path.startsWith('/zh/')?path.slice(3):'/zh'+path
+})
 const menu=ref(false),active=ref(0)
 const docs=[
  ['install','Installation','安装指南'],['git-history','Commit history','提交历史'],['branches','Branch operations','分支操作'],['diff-review','Diff & review','差异与审阅'],['repositories','Repositories','多仓库'],['comparison','VS Code comparison','与 VS Code 对比'],['faq','FAQ','常见问题'],['changelog','Changelog','更新日志']
