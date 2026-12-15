@@ -6,3 +6,5 @@ local-reports/
 .taste-skill/
 *.log
 .DS_Store
+/dsh-git-graph/indexnow-current.json
+/dsh-git-graph/indexnow-last.json

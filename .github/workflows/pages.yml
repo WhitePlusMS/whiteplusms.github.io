@@ -27,7 +27,15 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: node sync.mjs
+      - run: node --test indexnow.test.mjs
       - run: npm run build
+      - run: node indexnow.mjs prepare
+      - uses: actions/upload-artifact@v4
+        with:
+          name: git-graph-indexnow-input
+          path: dsh-git-graph/indexnow-current.json
+          if-no-files-found: error
+          retention-days: 7
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dsh-git-graph/.vitepress/dist
@@ -43,3 +51,42 @@ jobs:
     steps:
       - id: deploy
         uses: actions/deploy-pages@v5
+
+  indexnow:
+    needs: deploy
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          sparse-checkout: dsh-git-graph/indexnow.mjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24.24.0
+          package-manager-cache: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: git-graph-indexnow-input
+      - name: Restore the last accepted Git Graph snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          artifact=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=git-graph-indexnow-accepted&per_page=100" --jq '[.artifacts[] | select(.expired == false and .workflow_run.head_branch == "main" and .workflow_run.head_repository_id == .workflow_run.repository_id)] | max_by(.id) | .id // empty')
+          if [ -n "$artifact" ]; then
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact/zip" > "$RUNNER_TEMP/accepted.zip"
+            unzip -p "$RUNNER_TEMP/accepted.zip" indexnow-current.json > indexnow-last.json
+          else
+            echo '{}' > indexnow-last.json
+          fi
+      - name: Notify IndexNow
+        run: node dsh-git-graph/indexnow.mjs notify
+      - uses: actions/upload-artifact@v4
+        with:
+          name: git-graph-indexnow-accepted
+          path: indexnow-current.json
+          if-no-files-found: error
+          retention-days: 90
