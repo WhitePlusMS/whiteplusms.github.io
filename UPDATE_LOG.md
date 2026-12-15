@@ -1,5 +1,11 @@
 # 网站更新说明
 
+## 2026-12-15 · 明确 Git Graph 操作权限并优化双语截图加载
+
+- dsh-git-graph/.vitepress/theme/Layout.vue 和 pages 下中英文 comparison、faq 指南明确用户合并推送与模型只读权限，补充版本兼容和提交入口。
+- Studio.vue、finish.mjs、package.json 和 package-lock.json 引入构建期 sharp 缩略图，列表使用 WebP，放大保留原始 PNG。中英文首章 10 张图片文件总量均减少约 87%。
+- 类型检查、3 项 IndexNow 模拟测试和 26 页构建通过，移动 Chrome 验证双语列表及原图放大。
+
 ## 2026-12-15 · Git Graph 官网自动通知 IndexNow
 
 - dsh-git-graph/indexnow.mjs 复用构建校验过的 sitemap.txt，限定到本站中英文 Git Graph 目录。按标题、摘要、正文和链接生成指纹，在部署目录根部写入公开验证文件。首次提交全部网址，之后仅通知新增、修改、删除的网址，跳过空差异。验证文件尚未生效或遇到临时网络错误、403、408、429 和服务端错误时限次重试。

@@ -1,3 +1,4 @@
+import sharp from 'sharp'
 import {copyFileSync,readFileSync,existsSync,writeFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 const dist='.vitepress/dist/'
@@ -35,7 +36,10 @@ for(const prefix of ['','zh/']){
    const tour='media/'+(prefix?'zh':'en')+'/full-tour.mp4'
    assert(html.includes('/'+tour) && existsSync(dist+tour),tour)
    for(const {id:name,images} of chapters){
-    for(const pic of images) assert(existsSync(dist+'media/'+(prefix?'zh':'en')+'/'+pic.id+'.png'),pic.id)
+    for(const pic of images){
+     const base=dist+'media/'+(prefix?'zh':'en')+'/'+pic.id
+     await sharp(base+'.png').resize({width:495,withoutEnlargement:true}).webp({quality:82}).toFile(base+'.thumb.webp')
+    }
     const media='media/'+(prefix?'zh':'en')+'/'+name
     assert(html.includes('/'+media+'.webp'),path)
     for(const ext of ['.mp4','.webp']) assert(existsSync(dist+media+ext),media+ext)

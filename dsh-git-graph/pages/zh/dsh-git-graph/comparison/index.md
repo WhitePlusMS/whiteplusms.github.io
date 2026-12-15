@@ -1,8 +1,8 @@
 ---
 title: "DSH 有类似 VS Code Git Graph 的插件吗？"
 description: "从 VS Code 转到 DeepSeek Harness Web，了解 Git Graph 的安装入口、分支图、提交比较、检出方式和远程主机上的 Git 配置。"
-updated: "2026-12-14"
-version: "1.0.4"
+updated: "2026-12-15"
+version: "1.2.1"
 ---
 
 有。在 DeepSeek Harness Web 里安装 WhitePlusMS 的 `@whiteplusms/dsh-git-graph`，即可在对话旁查看分支图、比较文件和执行 Git 操作。[VS Code 的 Git Graph 扩展](https://github.com/mhutchie/vscode-git-graph)和这款 DSH 插件由不同项目维护，分别安装。
@@ -16,6 +16,7 @@ version: "1.0.4"
 | 切换当前工作分支 | 双击图上的本地分支标签 |
 | 查看两次提交的变化 | 单击基准，按住 Ctrl 或 Cmd 点击目标 |
 | 合并功能分支 | 先检出接收分支，再右键来源分支 |
+| 提交或修改上次提交 | 在未提交变更中暂存文件，再选择提交或修改上次提交 |
 | 在多个项目间切换 | 点击工具栏的仓库名，按相对路径选择 |
 
 ## 为什么两边看到的分支不一样？

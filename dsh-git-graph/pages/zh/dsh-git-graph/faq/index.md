@@ -1,11 +1,15 @@
 ---
 title: "DSH Git Graph 常见问题"
 description: "解答 DeepSeek Harness Web 的 Git 插件安装、模型权限、远端刷新、文件审阅、Stash 恢复及 Tag 归档限制。"
-updated: "2026-12-14"
-version: "1.0.4"
+updated: "2026-12-15"
+version: "1.2.1"
 ---
 
 Git Graph 使用 DSH 主机上的 Git。看提交历史不需要模型 API Key。遇到安装问题，先核对主机上的 DSH 版本、Web 配置和包名，再检查当前工作区。
+
+## DSH 0.2 和 0.3 要分别安装吗？
+
+不用。Git Graph 从 1.0.5 起用同一个包支持这两个系列。安装前请核对[具体版本和 Node.js 要求](../install/)。
 
 ## 安装时为什么带 @whiteplusms，侧栏里却没有？
 
