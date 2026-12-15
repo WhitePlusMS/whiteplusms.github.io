@@ -33,7 +33,7 @@ watch(()=>props.zh,()=>viewer.value?.close())
 </script>
 <template>
 <section id="features" class="wrap studio">
- <div class="intro-line"><h2>{{zh?'实机演示':'See Git Graph in action'}}</h2><span>Git Graph 1.2.1 · {{zh?'14 段实录 · 66 张截图':'14 recordings · 66 screenshots'}}</span><a :href="file('full-tour.mp4')" target="_blank" rel="noopener">{{zh?'播放完整演示':'Watch full tour'}} ↗</a></div>
+ <div class="intro-line"><h2>{{zh?'实机演示':'See Git Graph in action'}}</h2><a :href="file('full-tour.mp4')" target="_blank" rel="noopener">{{zh?'播放完整演示':'Watch full tour'}} ↗</a></div>
  <div class="stage">
   <select class="mobile-picker" :aria-label="zh?'选择演示':'Choose a recording'" :value="selected" @change="choose(Number(($event.target as HTMLSelectElement).value))">
    <option v-for="(c,i) in chapters" :key="c.id" :value="i">{{i+1}} / {{chapters.length}}　{{label(c)}}</option>
@@ -79,7 +79,7 @@ watch(()=>props.zh,()=>viewer.value?.close())
 .intro-line,.caption{justify-content:space-between;flex-wrap:wrap}
 .intro-line{margin-bottom:32px}
 .intro-line a{color:#075dba;font-weight:600}.intro-line h2{margin:0}
-.intro-line span,.screen p{color:#465761}
+.screen p{color:#465761}
 .stage{display:grid;grid-template-columns:265px minmax(0,1fr);gap:42px}
 .mobile-picker{display:none}
 .playlist{display:grid;align-content:start;gap:5px;max-height:min(78vh,810px);overflow:auto;scrollbar-width:thin;position:sticky;top:24px;padding:4px}

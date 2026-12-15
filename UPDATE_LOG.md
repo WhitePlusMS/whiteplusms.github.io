@@ -1,5 +1,9 @@
 # 网站更新说明
 
+## 2026-12-15　精简实机演示标题栏
+
+- 修改 dsh-git-graph/.vitepress/theme/Studio.vue，删除中英文标题栏里的版本号、实录和截图数量及对应样式，减少重复信息。保留标题、完整演示链接、全部素材和安装区版本号。
+
 ## 2026-12-15　Git Graph 1.2.1 实机演示
 
 - dsh-git-graph/.vitepress/theme/Studio.vue、chapters.json、Layout.vue、DemoVideo.vue、style.css 用分章实录替换旧功能区，保留交互示例。桌面提供目录，手机提供选择框，支持独立播放、连续播放、原图、方向键和 Esc。
