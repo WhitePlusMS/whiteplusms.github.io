@@ -13,7 +13,7 @@ a:hover,button:hover{color:#1254cd}
 img{max-width:100%;display:block}
 .wrap{width:min(1180px,89%);margin:auto}
 header{position:relative;z-index:4}
-.nav,.brand,.right,nav,.right a,.actions,.actions a,.release,.link,footer a,footer .wrap,.toggle,.feature button,.terminal,.terminal button{display:flex;align-items:center}
+.nav,.brand,.right,nav,.right a,.actions,.actions a,.release,.link,footer a,footer .wrap,.toggle,.terminal,.terminal button{display:flex;align-items:center}
 .nav{justify-content:space-between;height:84px;font-size:16px;font-weight:600}
 .brand{gap:8px;font-size:24px;letter-spacing:-1px;font-weight:800}
 .brand img{width:33px;height:33px}
@@ -100,23 +100,24 @@ h2{font-size:clamp(40px,4.2vw,64px);margin-bottom:30px}
 .zh h2,.zh .article h1{letter-spacing:-.04em;font-family:DM,system-ui,sans-serif;line-height:1.22}
 .link{width:fit-content;font-weight:650;gap:10px;color:#224ecc;margin:16px 0}
 .link:hover{text-decoration:underline}
-.feature{align-items:center}
-.feature button{font-weight:650;font-size:21px;padding-block:13px;text-align:left;justify-content:space-between;width:100%;gap:16px}
-.feature button svg{width:20px}
-.feature .active button{color:#174aca}
+
+
+
+
 .active button svg{transform:rotate(90deg)}
-.feature figure{text-align:center;background:#e7f8fe;border-radius:24px;padding:32px}
-.feature figure img{max-height:510px;margin:auto;object-fit:contain;border-radius:9px}
-.feature video{display:block;width:100%;height:auto;aspect-ratio:5/3;border-radius:9px}
-.thumbs{display:flex;justify-content:center;gap:12px;margin-top:20px}
-.thumbs button{padding:0;width:20%;background:white;border-radius:6px;overflow:hidden;opacity:.65}
-.thumbs button[aria-pressed=true],.thumbs button:hover{outline:3px solid #2865e3;opacity:1}
-.thumbs button img{width:100%;height:100%;aspect-ratio:1.8;object-fit:cover;border-radius:0}
-.feature .thumbs img{object-fit:cover}
-.feature figure>a{display:grid;place-items:center;min-height:clamp(180px,26vw,384px)}
+
+
+
+
+
+
+
+
+
 @media(prefers-reduced-motion:no-preference){
+ .diff{animation:appear .25s ease-out}
  .preview:not(.expanded){animation:present .55s ease-out both}
- .feature figure>a img,.diff{animation:appear .25s ease-out}
+
 }
 @keyframes appear{from{opacity:0}to{opacity:1}}
 @keyframes present{from{transform:translateY(18px);opacity:0}to{transform:translateY(0);opacity:1}}
@@ -181,7 +182,7 @@ footer a:first-child{margin-right:auto}
  .split{gap:5%;grid-template-columns:40% minmax(0,1fr);padding-block:76px}
  .intro p{max-width:58%}
  .guide{gap:4%;grid-template-columns:185px minmax(0,1fr)}
- .feature figure{padding:14px}
+
 }
 @media(max-width:760px){
  .wrap{width:89%}
@@ -215,7 +216,7 @@ footer a:first-child{margin-right:auto}
  .entry .subject>span{flex-basis:100%}
  .note{max-width:85%;margin:18px auto 0;text-wrap:balance}
  .split,.guide{display:block;padding-block:54px}
- .split>div+div,.feature figure{margin-top:35px}
+ .split>div+div{margin-top:35px}
  h2{font-size:39px;margin-bottom:20px}
  .guide{padding-top:20px}
  .guide aside{position:static;max-height:none;font-size:15px;margin-bottom:25px}

@@ -6,7 +6,7 @@ import {ArrowRight,ArrowUpRight,Download,Globe,Menu,X,ChevronRight,ChevronDown,B
 import Graph from './Graph.vue'
 import Branches from './Branches.vue'
 import Install from './Install.vue'
-import DemoVideo from './DemoVideo.vue'
+import Studio from './Studio.vue'
 
 const {theme,page,frontmatter}=useData<ProductSite>()
 const requestedPath=ref('/'+page.value.relativePath.replace(/index\.md$/,''))
@@ -22,7 +22,7 @@ const langPath=computed(()=>{
   const path=requestedPath.value
   return zh.value?path.slice(3):'/zh'+path
 })
-const menu=ref(false),active=ref(0)
+const menu=ref(false)
 const contentsOpen=ref(false)
 watch(requestedPath,()=>{contentsOpen.value=false;menu.value=false})
 const topics=[
@@ -37,15 +37,6 @@ const docs=[
  ['comparison','From VS Code','从 VS Code 迁移'],['faq','FAQ','常见问题'],['changelog','Changelog','更新日志']
 ]
 const currentGuide=computed(()=>docs.find(([slug])=>page.value.relativePath.endsWith('/'+slug+'/index.md')))
-const demos=[
- ['commit-diff.mp4','Explore commit history','浏览提交历史','Follow a branch to its tip. Open a commit and switch from the changed lines to the full file at that revision.','沿分支定位到最新提交，点开文件查看改动行，也能切换到该版本的完整原文。','git-history'],
- ['compare-review.mp4','Review a diff','逐个审阅文件','Pick two commits. Open each file to mark it reviewed, then return to the same comparison to continue.','选择两次提交，逐个打开文件标为已阅。下次按相同方向打开比较，就能接着上次的进度。','diff-review'],
- ['merge-direction.png','Merge branches','合并分支','Check the source and destination before merging. Cherry-pick one commit if you only need a single fix.','合并前核对来源分支和接收分支。只需要一处修复时，可以拣选单条提交。','branches'],
- ['repositories.png','Switch repositories','切换仓库','Tell same-named repositories apart by path and open initialized submodules in the same sidebar.','按路径区分同名仓库，也可以在同一个侧栏里打开已初始化的子模块。','repositories']
-]
-const media=(file:string)=>'/media/'+(zh.value?'zh':'en')+'/'+file
-const preview=(file:string)=>media(file.replace(/\.mp4$/,'.webp'))
-const selectedMedia=computed(()=>media(demos[active.value][0]))
 const questions=[
  ['How do I review several commits from an AI agent?','AI 连续提交了几次，怎样一起看？',
   'In Git Graph, select the commit just before the task. Hold Ctrl (Cmd on macOS) and select the last commit. The comparison shows all changes between those two versions, including edits by other people.',
@@ -60,8 +51,8 @@ const questions=[
   'Refresh reads the local repository. Use Fetch from all remotes in Git Graph to update remote references, then check the remote branch. Pull only when you want to integrate the changes.',
   '刷新只会重新读取本地仓库。在 Git Graph 里点「从所有远端获取」，再查看对应的远端分支。需要把这些改动合入当前分支时再拉取。'],
  ['Do I need a different plugin for each DSH version?','不同版本的 DSH 需要分别安装吗？',
-  'No. Git Graph 1.0.5 supports DSH 0.2 and 0.3 starting at 0.2.0-rc.1. Use the same install command and restart DSH Web after updating.',
-  '不用。Git Graph 1.0.5 支持 DSH 0.2 和 0.3 系列，最低版本为 0.2.0-rc.1。两者使用同一条安装命令，更新后重启 DSH Web 即可。']
+  'No. Git Graph 1.2.1 supports DSH 0.2 and 0.3 starting at 0.2.0-rc.1. Use the same install command and restart DSH Web after updating.',
+  '不用。Git Graph 1.2.1 支持 DSH 0.2 和 0.3 系列，最低版本为 0.2.0-rc.1。两者使用同一条安装命令，更新后重启 DSH Web 即可。']
 ]
 const nav=computed(()=>[[base.value+'#features',zh.value?'功能演示':'Features'],[base.value+'install/',zh.value?'使用指南':'Docs'],[base.value+'faq/','FAQ'],[base.value+'changelog/',zh.value?'更新日志':'Changelog']])
 
@@ -90,25 +81,7 @@ const nav=computed(()=>[[base.value+'#features',zh.value?'功能演示':'Feature
  <Graph :zh="zh"/>
  <p class="note">{{zh?'交互示例 · 使用模拟提交，不会访问本机仓库':'Interactive demo · Sample commits only. Your repositories stay untouched.'}}</p>
 </section>
-<section class="wrap feature split" id="features">
- <div><h2>{{zh?'从提交图到代码':'Inside the sidebar'}}</h2>
-  <div v-for="(d,i) in demos" :key="d[0]" :class="{active:i===active}">
-   <button :aria-expanded="i===active" @click="active=i">{{d[zh?2:1]}} <ChevronRight/></button>
-   <div v-if="i===active"><p>{{d[zh?4:3]}}</p><a class="link" :href="base+d[5]+'/'">{{zh?'查看操作步骤':'View guide'}} <ArrowRight/></a></div>
-  </div>
- </div>
- <figure>
-  <DemoVideo v-if="selectedMedia.endsWith('.mp4')" :key="selectedMedia" :src="selectedMedia"
-   :poster="preview(demos[active][0])" :label="demos[active][zh?2:1]"/>
-  <a v-else :href="selectedMedia" target="_blank" rel="noopener">
-   <img :key="selectedMedia" :src="selectedMedia" :alt="demos[active][zh?2:1]" loading="lazy">
-  </a>
-  <div class="thumbs">
-   <button v-for="(d,i) in demos" :key="d[0]" :aria-label="d[zh?2:1]" :aria-pressed="i===active" @click="active=i"><img :src="preview(d[0])" alt="" loading="lazy"></button>
-  </div>
-  <figcaption><a :href="selectedMedia" target="_blank" rel="noopener">{{zh?'Git Graph 1.0.0 实机演示 · 单独打开':'Git Graph 1.0.0 in DSH Web · Open full size'}} ↗</a></figcaption>
- </figure>
-</section>
+<Studio :zh="zh"/>
 <section class="setup" id="install"><div class="wrap split">
  <div><h2>{{zh?'安装 Git Graph':'Install Git Graph'}}</h2><p>{{zh?'在运行 DSH Web 的主机上准备好 Git 和 pnpm。停止 Web 服务，执行安装命令，再运行 dsh web。':'Install Git and pnpm on the DSH Host. Stop DSH Web, run the install command, then start dsh web.'}}</p><a :href="base+'install/'" class="link">{{zh?'完整安装指南':'Full install guide'}}<ArrowRight/></a></div>
  <Install :zh="zh"/>

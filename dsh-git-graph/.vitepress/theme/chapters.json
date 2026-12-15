@@ -1,0 +1,458 @@
+[
+  {
+    "id": "commit-diff",
+    "zh": "提交与代码追溯",
+    "en": "History & blame",
+    "descZh": "展开提交，核对修改人、父子关系和逐行差异，再从完整原文追溯每一行。",
+    "descEn": "Open a commit, inspect its parents and diff, then trace individual lines back to their authors.",
+    "images": [
+      {
+        "id": "graph",
+        "zh": "提交图",
+        "en": "Commit graph"
+      },
+      {
+        "id": "details",
+        "zh": "提交详情",
+        "en": "Changed files"
+      },
+      {
+        "id": "info",
+        "zh": "提交信息",
+        "en": "Commit info"
+      },
+      {
+        "id": "relations",
+        "zh": "提交关系",
+        "en": "Commit relations"
+      },
+      {
+        "id": "diff",
+        "zh": "行内差异",
+        "en": "Unified diff"
+      },
+      {
+        "id": "split",
+        "zh": "并排差异",
+        "en": "Split diff"
+      },
+      {
+        "id": "source",
+        "zh": "完整原文",
+        "en": "Full source"
+      },
+      {
+        "id": "blame",
+        "zh": "逐行追溯",
+        "en": "Line blame"
+      },
+      {
+        "id": "file-menu",
+        "zh": "文件菜单",
+        "en": "File menu"
+      },
+      {
+        "id": "history",
+        "zh": "文件历史",
+        "en": "File history"
+      }
+    ]
+  },
+  {
+    "id": "compare-review",
+    "zh": "比较与审阅",
+    "en": "Compare & review",
+    "descZh": "选定起止提交，逐个打开文件，查看已阅进度。",
+    "descEn": "Select a range and review its files one at a time. Track progress as you go.",
+    "images": [
+      {
+        "id": "comparison",
+        "zh": "比较范围",
+        "en": "Commit range"
+      },
+      {
+        "id": "review",
+        "zh": "审阅文件",
+        "en": "File review"
+      },
+      {
+        "id": "review-progress",
+        "zh": "已阅进度",
+        "en": "Review progress"
+      }
+    ]
+  },
+  {
+    "id": "filters",
+    "zh": "搜索与筛选",
+    "en": "Search & filters",
+    "descZh": "用分支规则限定范围，保存预设，再按引用类型筛选或查找提交。",
+    "descEn": "Match branches by name, save a preset and search the resulting history.",
+    "images": [
+      {
+        "id": "filter",
+        "zh": "筛选条件",
+        "en": "Filters"
+      },
+      {
+        "id": "preset",
+        "zh": "分支预设",
+        "en": "Branch presets"
+      },
+      {
+        "id": "first-parent",
+        "zh": "第一父提交",
+        "en": "First parent"
+      },
+      {
+        "id": "tags-filter",
+        "zh": "标签筛选",
+        "en": "Tag filter"
+      },
+      {
+        "id": "search",
+        "zh": "查找提交",
+        "en": "Find commits"
+      }
+    ]
+  },
+  {
+    "id": "workspace",
+    "zh": "暂存与提交",
+    "en": "Stage & commit",
+    "descZh": "分开检查已暂存和未暂存的内容，预览修改上次提交与恢复文件。",
+    "descEn": "Check staged and unstaged files separately. Preview an amend and a file restore.",
+    "images": [
+      {
+        "id": "staging",
+        "zh": "工作区与暂存区",
+        "en": "Working tree and index"
+      },
+      {
+        "id": "unstaged",
+        "zh": "未暂存差异",
+        "en": "Unstaged diff"
+      },
+      {
+        "id": "commit",
+        "zh": "提交说明",
+        "en": "Commit message"
+      },
+      {
+        "id": "amend",
+        "zh": "修改上次提交",
+        "en": "Amend"
+      },
+      {
+        "id": "restore",
+        "zh": "恢复预览",
+        "en": "Restore preview"
+      }
+    ]
+  },
+  {
+    "id": "publish",
+    "zh": "提交与修改记录",
+    "en": "Commit & amend",
+    "descZh": "暂存全部修改，创建一次本地提交，再修改最新提交说明。",
+    "descEn": "Stage all changes, make a local commit and amend its message.",
+    "images": [
+      {
+        "id": "recorded-commit",
+        "zh": "准备提交",
+        "en": "Ready to commit"
+      },
+      {
+        "id": "committed",
+        "zh": "提交结果",
+        "en": "Local commit"
+      },
+      {
+        "id": "edit-message",
+        "zh": "编辑说明",
+        "en": "Edit message"
+      },
+      {
+        "id": "amended",
+        "zh": "修改结果",
+        "en": "Amended commit"
+      }
+    ]
+  },
+  {
+    "id": "branches",
+    "zh": "分支与远端",
+    "en": "Branches & remotes",
+    "descZh": "核对合并方向、PR 的目标分支和推送远端，查看删除前的保护提示。",
+    "descEn": "Check the merge direction, pull request target, delete warning and push destination.",
+    "images": [
+      {
+        "id": "branches",
+        "zh": "分支列表",
+        "en": "Branch picker"
+      },
+      {
+        "id": "branch-menu",
+        "zh": "分支操作",
+        "en": "Branch actions"
+      },
+      {
+        "id": "merge-direction",
+        "zh": "合并方向",
+        "en": "Merge direction"
+      },
+      {
+        "id": "pull-request",
+        "zh": "创建 PR 或 MR",
+        "en": "Pull request"
+      },
+      {
+        "id": "delete-branch",
+        "zh": "删除确认",
+        "en": "Delete confirmation"
+      },
+      {
+        "id": "push",
+        "zh": "推送设置",
+        "en": "Push options"
+      }
+    ]
+  },
+  {
+    "id": "actions",
+    "zh": "提交操作",
+    "en": "Commit actions",
+    "descZh": "右键选定提交，查看拣选、还原、创建分支与打标签的确认窗口。",
+    "descEn": "Right-click a commit to preview a cherry-pick, a revert, a new branch or a tag.",
+    "images": [
+      {
+        "id": "commit-menu",
+        "zh": "提交菜单",
+        "en": "Commit menu"
+      },
+      {
+        "id": "cherry-pick",
+        "zh": "拣选提交",
+        "en": "Cherry-pick"
+      },
+      {
+        "id": "revert",
+        "zh": "还原提交",
+        "en": "Revert"
+      },
+      {
+        "id": "create-branch",
+        "zh": "创建分支",
+        "en": "New branch"
+      },
+      {
+        "id": "add-tag",
+        "zh": "创建标签",
+        "en": "New tag"
+      }
+    ]
+  },
+  {
+    "id": "repositories",
+    "zh": "多仓库",
+    "en": "Repositories",
+    "descZh": "按路径添加两个同名仓库，切换到子目录查看独立历史。",
+    "descEn": "Add two repositories with the same name and switch between them by path.",
+    "images": [
+      {
+        "id": "add-repository",
+        "zh": "按路径添加",
+        "en": "Add by path"
+      },
+      {
+        "id": "repositories",
+        "zh": "仓库选择器",
+        "en": "Repository picker"
+      },
+      {
+        "id": "nested",
+        "zh": "子目录仓库",
+        "en": "Nested repository"
+      }
+    ]
+  },
+  {
+    "id": "settings",
+    "zh": "显示与集成",
+    "en": "Settings",
+    "descZh": "逐页查看图谱、列表、历史加载、右键菜单、远端和工单链接。",
+    "descEn": "Walk through graph, list, history, context menu, remote and issue settings.",
+    "images": [
+      {
+        "id": "settings-graph",
+        "zh": "图谱与标签",
+        "en": "Graph and labels"
+      },
+      {
+        "id": "settings-list",
+        "zh": "提交列表",
+        "en": "Commit list"
+      },
+      {
+        "id": "settings-history",
+        "zh": "历史加载",
+        "en": "History loading"
+      },
+      {
+        "id": "settings-menu",
+        "zh": "右键菜单",
+        "en": "Context menu"
+      },
+      {
+        "id": "settings-remote",
+        "zh": "远端配置",
+        "en": "Remote configuration"
+      },
+      {
+        "id": "settings-issue",
+        "zh": "工单链接",
+        "en": "Issue links"
+      }
+    ]
+  },
+  {
+    "id": "refs",
+    "zh": "标签与暂存栈",
+    "en": "Tags & stashes",
+    "descZh": "展开标签和 Stash，检查版本详情、暂存内容和右键操作。",
+    "descEn": "Inspect tags, stashed files and the available actions for each.",
+    "images": [
+      {
+        "id": "tags",
+        "zh": "标签与 Stash",
+        "en": "Tags and stashes"
+      },
+      {
+        "id": "tag-menu",
+        "zh": "标签操作",
+        "en": "Tag actions"
+      },
+      {
+        "id": "tag",
+        "zh": "标签详情",
+        "en": "Tag details"
+      },
+      {
+        "id": "stash-menu",
+        "zh": "Stash 操作",
+        "en": "Stash actions"
+      },
+      {
+        "id": "stash",
+        "zh": "Stash 详情",
+        "en": "Stash details"
+      },
+      {
+        "id": "stash-save-menu",
+        "zh": "保存工作区",
+        "en": "Stash changes"
+      }
+    ]
+  },
+  {
+    "id": "operations",
+    "zh": "检出与工作区",
+    "en": "Checkout & local changes",
+    "descZh": "查看检出、重命名和远程分支菜单，再打开尚未提交的文件。",
+    "descEn": "Inspect checkout, rename and remote branch actions, then open a local diff.",
+    "images": [
+      {
+        "id": "checkout",
+        "zh": "检出分支",
+        "en": "Checkout"
+      },
+      {
+        "id": "rename",
+        "zh": "重命名",
+        "en": "Rename"
+      },
+      {
+        "id": "remote-menu",
+        "zh": "远程分支",
+        "en": "Remote branch"
+      },
+      {
+        "id": "working-tree",
+        "zh": "未提交变更",
+        "en": "Local changes"
+      },
+      {
+        "id": "working-diff",
+        "zh": "工作区差异",
+        "en": "Working diff"
+      }
+    ]
+  },
+  {
+    "id": "images",
+    "zh": "图片与文本差异",
+    "en": "Images & text",
+    "descZh": "对照两版图片，过滤行尾空白，再查找代码。",
+    "descEn": "Compare two image revisions, ignore trailing whitespace and search the diff.",
+    "images": [
+      {
+        "id": "images",
+        "zh": "图片对比",
+        "en": "Image diff"
+      },
+      {
+        "id": "whitespace",
+        "zh": "忽略行尾空白",
+        "en": "Whitespace"
+      },
+      {
+        "id": "diff-search",
+        "zh": "搜索差异",
+        "en": "Find in diff"
+      }
+    ]
+  },
+  {
+    "id": "restore-file",
+    "zh": "恢复与撤销",
+    "en": "Restore & undo",
+    "descZh": "预览历史内容，实际恢复到工作区，再撤销这次恢复。",
+    "descEn": "Preview historical content, restore the file in the working tree and undo the change.",
+    "images": [
+      {
+        "id": "preview-restore",
+        "zh": "恢复前检查",
+        "en": "Preview"
+      },
+      {
+        "id": "undo",
+        "zh": "撤销恢复",
+        "en": "Undo restore"
+      }
+    ]
+  },
+  {
+    "id": "display",
+    "zh": "主题和侧栏",
+    "en": "Theme & sidebar",
+    "descZh": "从全屏审阅切回对话旁的侧栏。",
+    "descEn": "Move from a full-screen review back to the sidebar beside the chat.",
+    "images": [
+      {
+        "id": "dark",
+        "zh": "深色差异",
+        "en": "Dark diff"
+      },
+      {
+        "id": "dark-settings",
+        "zh": "深色设置",
+        "en": "Dark settings"
+      },
+      {
+        "id": "sidebar",
+        "zh": "对话侧栏",
+        "en": "Sidebar"
+      }
+    ]
+  }
+]

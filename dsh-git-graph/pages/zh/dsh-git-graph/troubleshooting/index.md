@@ -1,8 +1,8 @@
 ---
 title: "DSH 找不到 Git Graph 怎么办？"
 description: "排查 DeepSeek Harness Web 中 Git Graph 安装失败、侧栏没有入口、版本不匹配、工作区无仓库和 cannot resolve profile bundle。"
-updated: "2026-12-14"
-version: "1.0.5"
+updated: "2026-12-15"
+version: "1.2.1"
 ---
 
 先在运行 DSH Web 的那台主机上确认插件装进了 `web` 配置。安装时使用完整包名 `@whiteplusms/dsh-git-graph`，打开侧栏时找短名 `dsh-git-graph`。两处名称不同是正常的。

@@ -1,13 +1,25 @@
 ---
 title: DSH Git Graph 更新日志
 description: 查询各版 Git Graph 的功能变化、修复内容、DSH 兼容范围、正式安装包与校验值。
-updated: "2026-12-14"
-version: "1.0.5"
+updated: "2026-12-15"
+version: "1.2.1"
 ---
 
 Git Graph 1.0.5 起，在支持范围内使用[同一条安装命令](../install/)。
 
 [最新正式包及校验值](https://github.com/WhitePlusMS/dsh-git-graph/releases/latest) · [npm 版本](https://www.npmjs.com/package/@whiteplusms/dsh-git-graph)
+
+## 1.2.1 · 2026-12-15
+
+修复提交、恢复文件和创建 PR 等弹窗背景透明的问题，避免图谱文字透过弹窗。
+
+[查看 1.2.1 发布包](https://github.com/WhitePlusMS/dsh-git-graph/releases/tag/v1.2.1)
+
+## 1.2.0 · 2026-12-14
+
+重排工具栏、设置与提交详情，新增分支筛选预设、文件历史、逐行追溯、图片对比和上游计数。支持暂存、提交、修改上次提交、单文件恢复与撤销、本地分支删除和 PR/MR 创建入口。模型工具继续只读。
+
+[查看 1.2.0 发布包](https://github.com/WhitePlusMS/dsh-git-graph/releases/tag/v1.2.0)
 
 ## 1.0.5 · 2026-12-14
 

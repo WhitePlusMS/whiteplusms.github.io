@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 const dist='.vitepress/dist/'
 copyFileSync('../index.html',dist+'index.html')
 const sitemap=readFileSync(dist+'sitemap.xml','utf8')
+const chapters=JSON.parse(readFileSync('.vitepress/theme/chapters.json','utf8'))
 const urls=[]
 const titles=new Set()
 const descriptions=new Set()
@@ -31,7 +32,10 @@ for(const prefix of ['','zh/']){
    assert.equal(html.match(/<summary\b/g)?.length,5,path)
    assert(!html.includes('.gif'),path)
    assert.match(html,/<video\b[^>]*preload="none"/)
-   for(const name of ['commit-diff','compare-review']){
+   const tour='media/'+(prefix?'zh':'en')+'/full-tour.mp4'
+   assert(html.includes('/'+tour) && existsSync(dist+tour),tour)
+   for(const {id:name,images} of chapters){
+    for(const pic of images) assert(existsSync(dist+'media/'+(prefix?'zh':'en')+'/'+pic.id+'.png'),pic.id)
     const media='media/'+(prefix?'zh':'en')+'/'+name
     assert(html.includes('/'+media+'.webp'),path)
     for(const ext of ['.mp4','.webp']) assert(existsSync(dist+media+ext),media+ext)

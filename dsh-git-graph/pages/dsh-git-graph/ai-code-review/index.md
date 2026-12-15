@@ -1,8 +1,8 @@
 ---
 title: "How to review AI code changes in DSH"
 description: "Review AI edits in DeepSeek Harness Web. Pick the right Git baseline, check untracked files and resume a file-by-file review across multiple commits."
-updated: "2026-12-14"
-version: "1.0.4"
+updated: "2026-12-15"
+version: "1.2.1"
 ---
 
 Start with the last commit before the task. If the edits are still on disk, compare that commit with the working tree. If the agent made several commits, compare the baseline with the final commit. Git Graph shows differences between snapshots. It cannot tell who wrote each line.
@@ -26,7 +26,7 @@ Suppose you asked an agent to change `9:05` to `09:05`. Commit A is the starting
 2. If `clock.ts` changed, open **Full source** and check whether the edit also changed the time zone or clock source.
 3. If `example.txt` changed, decide whether it shows the new output or contains unrelated formatting. Mark it unreviewed if you need a second look.
 
-![Opening format.ts during a review of two commits in DSH Web](/media/en/compare-review.gif)
+<video controls playsinline preload="none" aria-label="Git Graph walkthrough" poster="/media/en/compare-review.webp" src="/media/en/compare-review.mp4" style="width:100%;border-radius:12px"></video>
 
 ## How do I resume later?
 

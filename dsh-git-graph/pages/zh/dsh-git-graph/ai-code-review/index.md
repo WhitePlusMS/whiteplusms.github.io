@@ -1,8 +1,8 @@
 ---
 title: "如何在 DSH 中审查 AI 修改的代码？"
 description: "用 Git Graph 核对 DeepSeek Harness 中 AI 改动的范围。分清未提交文件、单次提交和多次提交，逐个查看差异，保留审阅进度。"
-updated: "2026-12-14"
-version: "1.0.4"
+updated: "2026-12-15"
+version: "1.2.1"
 ---
 
 先确定 AI 开始工作前的版本。改动还在磁盘上，就把这个版本和当前工作区比较。AI 已经提交代码，就比较任务开始前和结束后的两次提交。Git Graph 显示的是两个状态之间的差异，无法自动判断每一行是谁写的。
@@ -26,7 +26,7 @@ version: "1.0.4"
 2. 如果 `clock.ts` 也改了，检查它是否顺带改变了时区或取值方式。切到 **完整原文** 阅读上下文。
 3. 如果 `example.txt` 也变了，确认它是预期样例，还是一次无关的格式化。无法确定就标回未阅，留到最后确认。
 
-![在 DSH Web 中开始逐文件审阅，打开 format.ts 后再回到比较列表](/media/zh/compare-review.gif)
+<video controls playsinline preload="none" aria-label="Git Graph 操作实录" poster="/media/zh/compare-review.webp" src="/media/zh/compare-review.mp4" style="width:100%;border-radius:12px"></video>
 
 ## 中断后怎么接着看？
 

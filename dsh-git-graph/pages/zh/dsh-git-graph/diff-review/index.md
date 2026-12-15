@@ -1,8 +1,8 @@
 ---
 title: "在 DSH 比较两次提交并逐文件审阅"
 description: "用 Ctrl 或 Cmd 选择基准和目标，查看并排或单列 Diff，对照当前工作区，恢复 Git Graph 的文件审阅进度。"
-updated: "2026-12-14"
-version: "1.0.4"
+updated: "2026-12-15"
+version: "1.2.1"
 ---
 
 先单击基准提交，再按住 **Ctrl** 单击目标提交，macOS 用 **Cmd**。列表按“基准 → 目标”显示变化。也可以右键目标，选择 **与选中提交比较**。
@@ -15,7 +15,7 @@ version: "1.0.4"
 
 点文件名打开并排或单列 Diff。需要上下文时选择 **完整原文**，每个版本最多支持 1 MiB 的文本文件。
 
-![两次提交之间的文件对照，format.ts 已阅，其余文件仍为粗体](/media/zh/compare-review.gif)
+<video controls playsinline preload="none" aria-label="Git Graph 操作实录" poster="/media/zh/compare-review.webp" src="/media/zh/compare-review.mp4" style="width:100%;border-radius:12px"></video>
 
 ## 怎样保留审阅进度？
 
@@ -24,3 +24,9 @@ version: "1.0.4"
 要继续未完成的审阅，用原浏览器打开同一仓库，按原方向重开比较。反向比较有独立进度。最后一个文件读完或点击 **结束审阅** 后，本轮记录会清除。
 
 [跟着示例审查 AI 的多次提交](../ai-code-review/) · [确认要合并的分支](../branches/)
+
+## 并排比较与恢复文件
+
+在 Diff 中切换并排视图，展开折叠行，或忽略行尾空白。图片可对照前后版本，点击查看原始尺寸。支持 PNG、JPEG、GIF、WebP 和 BMP，单张不超过 6 MB。
+
+右键文件选择**恢复到此版本**，确认预览里的路径和内容。恢复只写工作区，保留已暂存的版本。服务重启前最多保留最近 10 次恢复的备份。文件再次编辑后，撤销会停止，以免覆盖后续修改。

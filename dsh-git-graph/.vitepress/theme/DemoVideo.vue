@@ -25,5 +25,5 @@ onUnmounted(() => observer?.disconnect())
 
 <template>
   <video ref="player" :src="src" :poster="poster" :aria-label="label"
-    width="880" height="528" muted loop playsinline controls preload="none" />
+    width="1280" height="840" muted loop playsinline controls preload="none" />
 </template>

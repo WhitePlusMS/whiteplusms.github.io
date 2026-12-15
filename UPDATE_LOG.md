@@ -1,5 +1,12 @@
 # 网站更新说明
 
+## 2026-12-15　Git Graph 1.2.1 实机演示
+
+- dsh-git-graph/.vitepress/theme/Studio.vue、chapters.json、Layout.vue、DemoVideo.vue、style.css 用分章实录替换旧功能区，保留交互示例。桌面提供目录，手机提供选择框，支持独立播放、连续播放、原图、方向键和 Esc。
+- pages/public/media/{zh,en} 各更新 14 段 1280×840 MP4、14 张 WebP 封面、66 张完整 PNG、2 个旧链接使用的 GIF，并提供 full-tour.mp4。中文 5 分钟，英文约 4 分 33 秒。使用隔离 DSH Web 和示例仓库，沿用本次 1.2.0 未受影响的片段，受影响的弹窗使用与 1.2.1 正式包一致的客户端重录。提交、修改、恢复与撤销在本地执行，远端推送与 PR 等只演示到确认步骤。
+- .vitepress/release.json、pages/{zh/,}dsh-git-graph 的双语首页与安装、历史、审阅、分支、仓库、权限、排错、插件对比、AI 审查和变更日志页面、pages/public/llms.txt 更新版本说明、功能边界与素材引用。独立站点发布不会触发插件打包。
+- finish.mjs 检查双语视频、封面、截图及完整版入口。类型检查和 26 页构建通过，本机 Chrome 逐项播放 28 段、放大 132 张图片、检查 390px 视口切换，两个完整版均通过 FFmpeg 解码。
+
 ## 2026-12-14 · Git Graph 1.0.5 统一安装命令
 
 - 原因：插件 1.0.5 将 DSH 0.2 与 0.3 的兼容范围合并，同一份插件包可供两个系列使用。旧版切换按钮会让用户继续安装 1.0.2。

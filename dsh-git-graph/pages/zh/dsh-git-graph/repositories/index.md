@@ -1,17 +1,17 @@
 ---
 title: "在 DSH 管理多个 Git 仓库和子模块"
 description: "在 DeepSeek Harness 工作区扫描 Git 工作树，按路径区分同名仓库，添加嵌套项目并找回隐藏的仓库。"
-updated: "2026-12-14"
-version: "1.0.4"
+updated: "2026-12-15"
+version: "1.2.1"
 ---
 
 点 Git Graph 工具栏的仓库名打开 **切换仓库**。工作区包含多个项目时，设置扫描深度，点 **扫描仓库**，按相对路径选中目标。提交图、文件列表和后续 Git 操作都会指向这个仓库。
 
 ## 两个仓库都叫 atlas，怎么确认选对了？
 
-看列表中的 `api/atlas` 和 `web/atlas`。如果要审阅前端改动，选 `web/atlas`，再核对当前分支和最近一次提交。即使两个项目都有 `main`，它们的历史也各自独立。
+看列表中的 `apps/api/atlas` 和 `apps/web/atlas`。如果要审阅前端改动，选 `apps/web/atlas`，再核对当前分支和最近一次提交。即使两个项目都有 `main`，它们的历史也各自独立。
 
-![仓库选择器中通过路径区分 api/atlas 和 web/atlas](/media/zh/repositories.png)
+![仓库选择器中通过路径区分 apps/api/atlas 和 apps/web/atlas](/media/zh/repositories.png)
 
 ## 为什么有些项目没有出现在扫描结果里？
 

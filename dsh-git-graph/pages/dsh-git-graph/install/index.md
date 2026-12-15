@@ -1,12 +1,12 @@
 ---
 title: "Install Git Graph in DSH Web"
-updated: "2026-12-14"
-version: "1.0.5"
+updated: "2026-12-15"
+version: "1.2.1"
 description: "Install @whiteplusms/dsh-git-graph in DeepSeek Harness Web. Check DSH and Node.js requirements, copy the install command and verify the sidebar."
 install: true
 ---
 
-Git Graph 1.0.5 supports both DSH 0.2 and 0.3, starting at 0.2.0-rc.1. Check your host with `dsh --version` and `node --version`.
+Git Graph 1.2.1 supports both DSH 0.2 and 0.3, starting at 0.2.0-rc.1. Check your host with `dsh --version` and `node --version`.
 
 Use Node.js 24.9.0 or later and meet the requirements of your DSH release. DSH 0.2.3-alpha.2 through 0.3.0-rc.1 require `^24.22.3 || >=26.13.1`.
 

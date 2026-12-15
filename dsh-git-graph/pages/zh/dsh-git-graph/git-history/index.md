@@ -1,13 +1,13 @@
 ---
 title: "如何在 DSH 查看 Git 提交历史？"
 description: "在 DeepSeek Harness Web 的提交图中定位 HEAD，按分支筛选历史，查找旧提交，查看文件差异与重命名前后的原文。"
-updated: "2026-12-14"
-version: "1.0.4"
+updated: "2026-12-15"
+version: "1.2.1"
 ---
 
 在 DSH Web 右侧栏打开 **dsh-git-graph**，选中仓库后，从 **分支** 下拉框点选要看的分支。图谱会定位到该分支的最新提交。点行或圆点展开详情，再点变更文件名查看差异。
 
-![展开 time-labels 上的提交，查看 format.ts 的改动行](/media/zh/commit-diff.gif)
+<video controls playsinline preload="none" aria-label="Git Graph 操作实录" poster="/media/zh/commit-diff.webp" src="/media/zh/commit-diff.mp4" style="width:100%;border-radius:12px"></video>
 
 ## 我只是想看另一条分支，会切换代码吗？
 
@@ -20,3 +20,9 @@ version: "1.0.4"
 3. 打开文件差异，切换到 **完整原文**，分别查看可用的旧版本和新版本。文件改名后，两侧会沿用各自版本的路径。
 
 如果改动分散在多次提交里，可以[比较起止两个版本](../diff-review/)。连分支名都对不上时，先[确认仓库路径](../repositories/)。
+
+## 按分支和引用筛选
+
+点击工具栏的**筛选**。在分支过滤中输入 `time-*, main` 可以同时查看两组分支。填写名称保存预设，下次可从筛选或分支菜单直接调用。点**标签**只显示带标签的提交。勾选**合并时仅沿第一父提交回溯**，可以顺着合并前的主线阅读。
+
+右键变更文件，选择**逐行追溯**查看作者和提交说明，点击作者旁的短哈希可跳转到对应提交。

@@ -1,8 +1,8 @@
 ---
 title: "Why is Git Graph missing from DSH Web?"
 description: "Troubleshoot Git Graph installation, a missing sidebar entry, version mismatches, an empty repository picker and cannot resolve profile bundle in DSH Web."
-updated: "2026-12-14"
-version: "1.0.5"
+updated: "2026-12-15"
+version: "1.2.1"
 ---
 
 Check the `web` profile on the machine running DSH Web. Install the scoped package `@whiteplusms/dsh-git-graph` and look for the shorter name `dsh-git-graph` in the sidebar. The two names serve different purposes.

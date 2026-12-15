@@ -1,12 +1,12 @@
 ---
 title: "在 DSH Web 安装 Git Graph"
-updated: "2026-12-14"
-version: "1.0.5"
+updated: "2026-12-15"
+version: "1.2.1"
 description: "在 DeepSeek Harness Web 中安装 @whiteplusms/dsh-git-graph。复制统一安装命令，打开侧栏并验证、更新或卸载插件。"
 install: true
 ---
 
-Git Graph 1.0.5 同时支持 DSH 0.2 和 0.3 系列，最低版本为 0.2.0-rc.1。请运行 `dsh --version` 和 `node --version` 检查环境。
+Git Graph 1.2.1 同时支持 DSH 0.2 和 0.3 系列，最低版本为 0.2.0-rc.1。请运行 `dsh --version` 和 `node --version` 检查环境。
 
 插件要求 Node.js 24.9.0 或更高版本，同时需满足所用 DSH 的要求。DSH 0.2.3-alpha.2 至 0.3.0-rc.1 要求 `^24.22.3 || >=26.13.1`。
 

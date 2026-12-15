@@ -1,8 +1,8 @@
 ---
 title: "Create, switch and merge Git branches in DSH"
 description: "Check out the receiving branch, merge a feature into main, cherry-pick a single fix and choose between fetch, pull and push in DeepSeek Harness Web."
-updated: "2026-12-14"
-version: "1.0.4"
+updated: "2026-12-15"
+version: "1.2.1"
 ---
 
 Check out the branch that should receive the changes, then right-click the source branch. To merge `time-labels` into `main`, make sure `main` is checked out. Filtering the graph to show `main` leaves your checkout unchanged.
@@ -32,3 +32,9 @@ Right-click its commit and select **Cherry Pick…**. If conflicts occur, resolv
 | Publish local changes | Right-click the local branch, choose push and verify the destination remote |
 
 [Review a comparison](../diff-review/) · [Local and remote effects](../permissions/)
+
+## Stage, commit and collaborate
+
+Choose **Commit** to inspect staged and unstaged changes separately. If a file appears in both lists, only the staged version is committed. Enter a message and commit. **Amend** rewrites the latest commit, so first check whether you have shared it.
+
+The arrows show ahead and behind counts against the locally recorded upstream. Fetch before deciding whether to pull. Right-click a branch to prepare a pull or merge request, then finish on the hosting platform. Before deleting a local branch, check for commits outside HEAD.

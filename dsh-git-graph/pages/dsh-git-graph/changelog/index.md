@@ -1,13 +1,25 @@
 ---
 title: Git Graph releases for DSH Web
 description: Find the Git Graph release for DSH 0.3.0-rc.1 or the supported 0.2 series, review changes and verify published archives.
-updated: "2026-12-14"
-version: "1.0.5"
+updated: "2026-12-15"
+version: "1.2.1"
 ---
 
 Use [one install command](../install/) for all supported DSH versions starting with Git Graph 1.0.5.
 
 [Latest release and checksums](https://github.com/WhitePlusMS/dsh-git-graph/releases/latest) · [npm versions](https://www.npmjs.com/package/@whiteplusms/dsh-git-graph)
+
+## 1.2.1 · December 15, 2026
+
+Commit, restore and pull request dialogs now have solid backgrounds so the graph stays out of the way.
+
+[Download 1.2.1](https://github.com/WhitePlusMS/dsh-git-graph/releases/tag/v1.2.1)
+
+## 1.2.0 · December 14, 2026
+
+The new sidebar includes resizable commit details, filter presets, file history, blame, image comparison and upstream counts. Stage, commit, amend, restore a file, undo a restore, delete a local branch or open a PR/MR form. The model tool remains read-only.
+
+[Download 1.2.0](https://github.com/WhitePlusMS/dsh-git-graph/releases/tag/v1.2.0)
 
 ## 1.0.5 · December 14, 2026
 

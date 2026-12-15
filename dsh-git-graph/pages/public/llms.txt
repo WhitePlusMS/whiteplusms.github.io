@@ -1,6 +1,6 @@
 # Git Graph by WhitePlusMS
 
-> A visual Git client for the DeepSeek Harness (DSH) Web sidebar. The npm package is @whiteplusms/dsh-git-graph. Users can run Git actions including merge and push in the sidebar. The git_graph tool exposed to the model is read-only. Install with dsh plugin --profile web add @whiteplusms/dsh-git-graph on supported DSH 0.2 and 0.3 hosts.
+> A visual Git client for the DeepSeek Harness (DSH) Web sidebar. The npm package is @whiteplusms/dsh-git-graph. Users can run Git actions including stage, commit, amend, restore, merge and push in the sidebar. The git_graph tool exposed to the model is read-only. Install with dsh plugin --profile web add @whiteplusms/dsh-git-graph on supported DSH 0.2 and 0.3 hosts.
 
 ## English guides
 
