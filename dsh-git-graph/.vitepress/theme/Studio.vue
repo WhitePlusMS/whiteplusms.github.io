@@ -10,6 +10,7 @@ const photo=ref(0)
 const viewer=ref<HTMLDialogElement>()
 const image=computed(()=>current.value.images[photo.value])
 const file=(name:string)=>'/media/'+(props.zh?'zh':'en')+'/'+name
+const thumbnail=(id:string)=>file(id+(import.meta.env.DEV?'.png':'.thumb.webp'))
 const label=(item:{zh:string,en:string})=>props.zh?item.zh:item.en
 function choose(i:number){
  selected.value=i
@@ -55,7 +56,7 @@ watch(()=>props.zh,()=>viewer.value?.close())
    <p>{{zh?current.descZh:current.descEn}}</p>
    <div class="stills">
     <button v-for="(pic,i) in current.images" :key="pic.id" @click="zoom(i)">
-     <img :src="file(pic.id+'.png')" width="1280" height="840" loading="lazy" alt="">
+     <img :src="thumbnail(pic.id)" width="1280" height="840" loading="lazy" alt="">
      {{label(pic)}}
     </button>
    </div>
