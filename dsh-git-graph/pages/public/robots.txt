@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
 Sitemap: https://whiteplusms.github.io/sitemap.xml
+Sitemap: https://whiteplusms.github.io/whats-a-benchmark/sitemap.xml

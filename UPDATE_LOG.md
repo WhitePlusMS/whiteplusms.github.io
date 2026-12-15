@@ -1,5 +1,9 @@
 # 网站更新说明
 
+## 2026-12-15 · 补充 Benchmark 站点地图入口
+
+- dsh-git-graph/pages/public/robots.txt 增加 /whats-a-benchmark/sitemap.xml 声明。保留原站点地图和抓取规则，不修改首页跳转、页面布局或插件。类型检查及 26 个页面构建检查通过，已核对产物保留两条 Sitemap。
+
 ## 2026-12-15　精简实机演示标题栏
 
 - 修改 dsh-git-graph/.vitepress/theme/Studio.vue，删除中英文标题栏里的版本号、实录和截图数量及对应样式，减少重复信息。保留标题、完整演示链接、全部素材和安装区版本号。
