@@ -2,7 +2,7 @@
 import {ref} from 'vue'
 import {Copy, Check} from 'lucide-vue-next'
 
-const props=defineProps<{command:string; zh:boolean}>()
+const props=defineProps<{command:string; zh:boolean; updating:boolean}>()
 const code=ref<HTMLElement>()
 const state=ref<'idle'|'copied'|'manual'>('idle')
 
@@ -22,7 +22,7 @@ async function copy(){
  <div class="command">
   <div class="terminal">
    <code ref="code">{{command}}</code>
-   <button @click="copy" :aria-label="zh?'复制安装命令':'Copy install command'"><Check v-if="state==='copied'"/><Copy v-else/></button>
+   <button @click="copy" :aria-label="updating ? (zh?'复制更新命令':'Copy update command') : (zh?'复制安装命令':'Copy install command')"><Check v-if="state==='copied'"/><Copy v-else/></button>
   </div>
   <span role="status">{{state==='copied'?(zh?'已复制':'Copied'):state==='manual'?(zh?'请复制选中的命令':'Copy the selected command'):''}}</span>
  </div>

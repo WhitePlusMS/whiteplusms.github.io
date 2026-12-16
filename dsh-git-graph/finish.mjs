@@ -55,7 +55,8 @@ for(const prefix of ['','zh/']){
   if(!slug || slug==='install'){
    const command='dsh plugin --profile web add @whiteplusms/dsh-git-graph'
    assert.equal(html.split('<code>'+command+'</code>').length,2,path)
-   assert(!html.includes(command+'@'),path)
+   assert(html.includes('class="command-modes"'),path)
+   assert(html.includes(command+'@latest')===(slug==='install'),path)
   }
  }
 }

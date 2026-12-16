@@ -83,7 +83,7 @@ const nav=computed(()=>[[base.value+'#features',zh.value?'功能演示':'Feature
 </section>
 <Studio :zh="zh"/>
 <section class="setup" id="install"><div class="wrap split">
- <div><h2>{{zh?'安装 Git Graph':'Install Git Graph'}}</h2><p>{{zh?'在运行 DSH Web 的主机上准备好 Git 和 pnpm。停止 Web 服务，执行安装命令，再运行 dsh web。':'Install Git and pnpm on the DSH Host. Stop DSH Web, run the install command, then start dsh web.'}}</p><a :href="base+'install/'" class="link">{{zh?'完整安装指南':'Full install guide'}}<ArrowRight/></a></div>
+ <div><h2>{{zh?'安装 Git Graph':'Install Git Graph'}}</h2><p>{{zh?'在运行 DSH Web 的主机上准备好 Git 和 pnpm。停止 DSH Web，执行安装或更新命令，再运行 dsh web。':'Install Git and pnpm on the DSH Host. Stop DSH Web, run the install or update command, then restart with dsh web.'}}</p><a :href="base+'install/'" class="link">{{zh?'完整安装指南':'Full install guide'}}<ArrowRight/></a></div>
  <Install :zh="zh"/>
 </div></section>
 <section class="wrap topics split">

@@ -1,5 +1,11 @@
 # 网站更新说明
 
+## 2026-12-16 · Git Graph 安装与更新分开说明
+
+- dsh-git-graph/.vitepress/theme/Install.vue、InstallCommand.vue、Layout.vue、style.css 让中英文首页和安装指南共用安装 / 更新选择器。默认显示 add，更新显示 update --latest。切换同步调整复制按钮的无障碍名称，清空之前的反馈。
+- dsh-git-graph/pages/dsh-git-graph/install/index.md 和 pages/zh/dsh-git-graph/install/index.md 分开说明首次安装、npm 更新、本地压缩包迁移、版本检查与重启，去掉重复执行安装命令即可更新的说明。dsh-git-graph/finish.mjs 检查选择器及默认安装命令，允许安装指南单独出现迁移命令。
+- npm run typecheck、npm run build 通过，构建校验 26 页。本地 Chrome 在 1440 和 375 像素宽度对双语首页、安装页共 8 种组合验证安装→更新→安装、复制参数和横向溢出，使用模拟剪贴板。未改本机 DSH 插件。
+
 ## 2026-12-15 · 明确 Git Graph 操作权限并优化双语截图加载
 
 - dsh-git-graph/.vitepress/theme/Layout.vue 和 pages 下中英文 comparison、faq 指南明确用户合并推送与模型只读权限，补充版本兼容和提交入口。
