@@ -20,11 +20,11 @@ Git Graph 1.2.1 同时支持 DSH 0.2 和 0.3 系列，最低版本为 0.2.0-rc.1
 2. 运行 `dsh web`，选择包含 Git 仓库的工作区。
 3. 在右侧栏起始页选择 **dsh-git-graph**，即可[查看提交历史](../git-history/)。
 
-## 更新 npm 安装的插件
+## 更新插件
 
-停止 DSH Web，在上方选择 **更新**，复制并执行更新命令。
+停止 DSH Web，在上方选择 **更新**，复制并执行 `dsh plugin --profile web add @whiteplusms/dsh-git-graph@latest`。
 
-如果之前从本地压缩包安装，普通更新可能继续使用旧文件。要切换到 npm，请改用 `dsh plugin --profile web add @whiteplusms/dsh-git-graph@latest`。
+这条命令从 npm 获取更新。如果之前安装的是本地压缩包，执行后会改用 npm。
 
 ## 验证与重启
 

@@ -20,11 +20,11 @@ Use [@whiteplusms/dsh-git-graph](https://www.npmjs.com/package/@whiteplusms/dsh-
 2. Run `dsh web`. Choose a workspace that contains a Git repository.
 3. Open the right sidebar and select **dsh-git-graph**. [Read your first commit](../git-history/).
 
-## Update an npm installation
+## Update Git Graph
 
-Stop DSH Web. Select **Update** above and run the copied command.
+Stop DSH Web. Select **Update** above and run `dsh plugin --profile web add @whiteplusms/dsh-git-graph@latest`.
 
-If you installed a local archive, an update may keep using that file. To switch to npm, run `dsh plugin --profile web add @whiteplusms/dsh-git-graph@latest` instead.
+This command updates Git Graph from npm. If you installed a local archive, it switches the installation to npm.
 
 ## Verify and restart
 

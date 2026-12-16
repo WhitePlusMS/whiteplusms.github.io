@@ -8,8 +8,7 @@ const {theme}=useData<ProductSite>()
 defineProps<{zh:boolean}>()
 const updating=ref(false)
 const install='dsh plugin --profile web add @whiteplusms/dsh-git-graph'
-const update='dsh plugin --profile web update @whiteplusms/dsh-git-graph --latest'
-const command=computed(()=>updating.value ? update : install)
+const command=computed(()=>updating.value ? install+'@latest' : install)
 </script>
 
 <template>

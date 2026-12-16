@@ -1,5 +1,9 @@
 # 网站更新说明
 
+## 2026-12-16 · 统一 Git Graph 更新命令
+
+- dsh-git-graph/.vitepress/theme/Install.vue 和 dsh-git-graph/pages 下中英文 dsh-git-graph/install/index.md 将更新命令改为 `dsh plugin --profile web add @whiteplusms/dsh-git-graph@latest`，避免 update --latest 沿用旧本地压缩包。明确该操作将本地压缩包来源切换到 npm。首次安装仍用无版本号命令。未操作本机插件。
+
 ## 2026-12-16 · Git Graph 安装与更新分开说明
 
 - dsh-git-graph/.vitepress/theme/Install.vue、InstallCommand.vue、Layout.vue、style.css 让中英文首页和安装指南共用安装 / 更新选择器。默认显示 add，更新显示 update --latest。切换同步调整复制按钮的无障碍名称，清空之前的反馈。
