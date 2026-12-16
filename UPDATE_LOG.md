@@ -1,5 +1,10 @@
 # 网站更新说明
 
+## 2026-12-16 · 精简中英文首页介绍
+
+- dsh-git-graph/.vitepress/theme/Layout.vue 首屏改为介绍提交历史、差异比较和 AI 改动审阅。首页 FAQ、独立 FAQ 和操作权限页已有侧栏写入与模型工具只读说明，保留原文，避免重复。未改功能、安装命令或 README。
+- 类型检查、构建及 26 页校验通过。中英文生成页均确认首屏介绍不含 git_graph，FAQ 仍保留相关说明。
+
 ## 2026-12-16 · 统一 Git Graph 更新命令
 
 - dsh-git-graph/.vitepress/theme/Install.vue 和 dsh-git-graph/pages 下中英文 dsh-git-graph/install/index.md 将更新命令改为 `dsh plugin --profile web add @whiteplusms/dsh-git-graph@latest`，避免 update --latest 沿用旧本地压缩包。明确该操作将本地压缩包来源切换到 npm。首次安装仍用无版本号命令。未操作本机插件。

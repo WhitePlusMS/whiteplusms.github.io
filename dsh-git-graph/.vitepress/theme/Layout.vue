@@ -72,7 +72,7 @@ const nav=computed(()=>[[base.value+'#features',zh.value?'功能演示':'Feature
  <div class="intro">
   <a class="release" :href="theme.repo+'/releases/tag/v'+theme.release.version"><i/>v{{theme.release.version}} {{zh?'已发布':'is out'}} <ChevronRight/></a>
   <h1>DSH <span>Git Graph</span></h1>
-  <p>{{zh?'Git Graph 是 WhitePlusMS 为 DeepSeek Harness Web 开发的开源 Git 插件。你可以在侧栏审阅 AI 改动、合并分支和推送代码。模型的 git_graph 工具只能查询。':'Git Graph is an open-source Git plugin by WhitePlusMS for DeepSeek Harness Web. Review AI edits, merge branches and push from the sidebar. The model’s git_graph tool is read-only.'}}</p>
+  <p>{{zh?'Git Graph 是 WhitePlusMS 为 DeepSeek Harness Web 开发的开源 Git 插件。在侧栏查看提交历史、比较代码差异、审阅 AI 改动。':'Git Graph is an open-source Git plugin by WhitePlusMS for DeepSeek Harness Web. Browse commit history, compare changes and review AI edits in the sidebar.'}}</p>
   <div class="actions">
    <a class="primary" href="#install"><Download/>{{zh?'安装插件':'Install plugin'}}</a>
    <a class="secondary" :href="base+'git-history/'"><BookOpen/>{{zh?'使用指南':'Read the docs'}}</a>
