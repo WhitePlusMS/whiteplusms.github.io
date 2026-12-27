@@ -1,13 +1,19 @@
 ---
 title: DSH Git Graph 更新日志
 description: 查询各版 Git Graph 的功能变化、修复内容、DSH 兼容范围、正式安装包与校验值。
-updated: "2026-12-15"
-version: "1.2.1"
+updated: "2026-12-27"
+version: "1.2.2"
 ---
 
 Git Graph 1.0.5 起，在支持范围内使用[同一条安装命令](../install/)。
 
 [最新正式包及校验值](https://github.com/WhitePlusMS/dsh-git-graph/releases/latest) · [npm 版本](https://www.npmjs.com/package/@whiteplusms/dsh-git-graph)
+
+## 1.2.2 · 2026-12-27
+
+支持 DSH 0.4 RC1 多目录工作区，保留 0.2 和 0.3 支持。通过[仓库切换器](../repositories/)选择独立目录，操作前重新核对仓库路径。
+
+[查看 1.2.2 发布包](https://github.com/WhitePlusMS/dsh-git-graph/releases/tag/v1.2.2)
 
 ## 1.2.1 · 2026-12-15
 

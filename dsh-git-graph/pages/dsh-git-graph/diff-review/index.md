@@ -2,7 +2,7 @@
 title: "Compare two commits and resume a Git review"
 description: "Compare Git commits or inspect working-tree changes in DeepSeek Harness Web. Read side-by-side diffs and resume a file review in the same direction."
 updated: "2026-12-15"
-version: "1.2.1"
+version: "1.2.2"
 ---
 
 Click the base commit, then **Ctrl**-click the target or **Cmd**-click on macOS. The range runs from base to target. You can also right-click the target and choose **Compare with selected commit**.

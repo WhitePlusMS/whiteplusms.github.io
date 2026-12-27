@@ -2,7 +2,7 @@
 title: "Moving from VS Code Git Graph to DSH"
 description: "Find the DeepSeek Harness Web equivalents for common VS Code Git Graph tasks, including branch filtering, checkout, comparisons and merging."
 updated: "2026-12-15"
-version: "1.2.1"
+version: "1.2.2"
 ---
 
 For a Git graph beside your DeepSeek Harness conversation, install WhitePlusMS’s `@whiteplusms/dsh-git-graph`. It runs in the DSH Web sidebar. The [Git Graph extension for VS Code](https://github.com/mhutchie/vscode-git-graph) and this DSH plugin are independently maintained and installed.

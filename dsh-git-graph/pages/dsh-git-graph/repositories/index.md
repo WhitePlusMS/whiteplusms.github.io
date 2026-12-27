@@ -1,11 +1,15 @@
 ---
 title: "Switch repositories and submodules in DSH"
 description: "Find Git worktrees in a DeepSeek Harness workspace, distinguish identical names by path, add nested projects and restore hidden repositories."
-updated: "2026-12-15"
-version: "1.2.1"
+updated: "2026-12-27"
+version: "1.2.2"
 ---
 
 Click the repository name in the Git Graph toolbar. Set **Scan depth**, select **Scan repositories** and choose a path. The graph, file list and subsequent Git actions now target the selected repository.
+
+## Switch between directories in DSH 0.4
+
+Edit the workspace in DSH and add a folder, for example a frontend project alongside your backend. Save, then select **Scan repositories** in Git Graph. Extra repositories show their full paths. Manage additional folders in DSH. Manual paths in Git Graph remain relative to the session directory.
 
 ## What if both projects are named atlas?
 

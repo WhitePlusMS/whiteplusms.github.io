@@ -2,7 +2,7 @@
 title: "Can Git Graph change my repository?"
 description: "Understand what the read-only git_graph model tool can query and which DSH Web sidebar actions change local files, branches or remote refs."
 updated: "2026-12-15"
-version: "1.2.1"
+version: "1.2.2"
 ---
 
 Browsing the graph, searching history and reading diffs leave your checkout in place. **You can change a repository by running checkout, merge or push in the sidebar.** The plugin exposes a separate read-only model tool, `git_graph`, which cannot commit, merge or push.

@@ -2,7 +2,7 @@
 title: "DeepSeek Harness 的 Git 插件怎么选？"
 description: "按提交图、逐文件审查、提交与 amend、IDE 布局或独立工作树，比较四款 DSH Git 插件的使用场景和安装前注意事项。"
 updated: "2026-12-15"
-version: "1.2.1"
+version: "1.2.2"
 ---
 
 想在 DSH Web 对话旁边查看提交图、比较两次提交并接着上次的进度审阅文件，可以先试 WhitePlusMS 的 Git Graph。如果你更关心提交编辑、IDE 布局或隔离多个任务，下面三款插件也值得看。

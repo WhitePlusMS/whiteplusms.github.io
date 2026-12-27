@@ -2,7 +2,7 @@
 title: "How to read Git history in DSH Web"
 description: "Find HEAD, filter a branch, search older commits and open historical versions of renamed files in the DeepSeek Harness Git Graph sidebar."
 updated: "2026-12-15"
-version: "1.2.1"
+version: "1.2.2"
 ---
 
 Open **dsh-git-graph** in the DSH Web sidebar. Choose a repository and select a branch in **Branches** to locate its tip. Click a row or a graph node to expand a commit, then choose a changed file to see the patch.

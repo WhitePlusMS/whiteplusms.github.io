@@ -2,7 +2,7 @@
 title: "如何在 DSH 查看 Git 提交历史？"
 description: "在 DeepSeek Harness Web 的提交图中定位 HEAD，按分支筛选历史，查找旧提交，查看文件差异与重命名前后的原文。"
 updated: "2026-12-15"
-version: "1.2.1"
+version: "1.2.2"
 ---
 
 在 DSH Web 右侧栏打开 **dsh-git-graph**，选中仓库后，从 **分支** 下拉框点选要看的分支。图谱会定位到该分支的最新提交。点行或圆点展开详情，再点变更文件名查看差异。

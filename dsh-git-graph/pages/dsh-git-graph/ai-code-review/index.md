@@ -2,7 +2,7 @@
 title: "How to review AI code changes in DSH"
 description: "Review AI edits in DeepSeek Harness Web. Pick the right Git baseline, check untracked files and resume a file-by-file review across multiple commits."
 updated: "2026-12-15"
-version: "1.2.1"
+version: "1.2.2"
 ---
 
 Start with the last commit before the task. If the edits are still on disk, compare that commit with the working tree. If the agent made several commits, compare the baseline with the final commit. Git Graph shows differences between snapshots. It cannot tell who wrote each line.

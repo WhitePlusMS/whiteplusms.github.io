@@ -2,7 +2,7 @@
 title: "Create, switch and merge Git branches in DSH"
 description: "Check out the receiving branch, merge a feature into main, cherry-pick a single fix and choose between fetch, pull and push in DeepSeek Harness Web."
 updated: "2026-12-15"
-version: "1.2.1"
+version: "1.2.2"
 ---
 
 Check out the branch that should receive the changes, then right-click the source branch. To merge `time-labels` into `main`, make sure `main` is checked out. Filtering the graph to show `main` leaves your checkout unchanged.

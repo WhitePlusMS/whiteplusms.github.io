@@ -2,7 +2,7 @@
 title: "在 DSH 创建、切换与合并 Git 分支"
 description: "在 DeepSeek Harness 的 Git Graph 中从提交创建分支、检出 main、合并功能分支或拣选一个修复，分清 Fetch、Pull 与 Push。"
 updated: "2026-12-15"
-version: "1.2.1"
+version: "1.2.2"
 ---
 
 先检出接收改动的分支，再右键提供改动的分支。要把 `time-labels` 合入 `main`，当前分支应当是 `main`。只在下拉框里筛选 `main` 不会改变检出位置。

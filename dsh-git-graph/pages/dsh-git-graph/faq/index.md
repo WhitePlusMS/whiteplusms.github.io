@@ -1,15 +1,15 @@
 ---
 title: "Git Graph for DSH Web FAQ"
 description: "Answers about Git Graph installation, API keys, remote changes, file review progress, stashes, tag downloads and archive limits in DSH Web."
-updated: "2026-12-15"
-version: "1.2.1"
+updated: "2026-12-27"
+version: "1.2.2"
 ---
 
 Git Graph uses Git on the DSH Host. You can inspect history without a model API key. If setup fails, check the DSH version, Web profile and package name on that host before looking at workspace settings.
 
-## Do DSH 0.2 and 0.3 need separate packages?
+## Do DSH 0.2, 0.3 and 0.4.0-rc.1 need separate packages?
 
-No. Git Graph has supported both series with one package since 1.0.5. Check the [DSH and Node.js requirements](../install/) before installing.
+No. Git Graph 1.2.2 supports all three with one package. Check the [DSH and Node.js requirements](../install/) before installing.
 
 ## Why does the sidebar omit @whiteplusms?
 

@@ -2,7 +2,7 @@
 title: "Which Git plugin fits your DSH workflow?"
 description: "Compare four DeepSeek Harness plugins for commit graphs, code review, staging and amend, IDE-style Git panels and separate worktrees for agent tasks."
 updated: "2026-12-15"
-version: "1.2.1"
+version: "1.2.2"
 ---
 
 Choose WhitePlusMS Git Graph if you want a commit graph beside the DSH Web conversation, two-commit comparisons and resumable file reviews. For editing the last commit, changing the panel layout or isolating parallel tasks, consider the alternatives below.
