@@ -13,7 +13,7 @@ const command=computed(()=>updating.value ? install+'@latest' : install)
 
 <template>
  <div class="install-box" data-ui>
-  <p>Git Graph v{{theme.release.version}} · DSH 0.2 / 0.3 / 0.4 RC1</p>
+  <p>Git Graph v{{theme.release.version}} · DSH 0.2.x / 0.3.x / 0.4.0 RC1</p>
   <div class="command-modes" role="group" :aria-label="zh?'选择命令':'Choose command'">
    <button :aria-pressed="!updating" @click="updating=false">{{zh?'安装':'Install'}}</button>
    <button :aria-pressed="updating" @click="updating=true">{{zh?'更新':'Update'}}</button>

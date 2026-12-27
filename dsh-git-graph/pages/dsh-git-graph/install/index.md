@@ -6,7 +6,17 @@ description: "Install @whiteplusms/dsh-git-graph in DeepSeek Harness Web. Check 
 install: true
 ---
 
-Git Graph 1.2.2 supports DSH 0.2, 0.3 and 0.4.0-rc.1, starting at 0.2.0-rc.1. Check your host with `dsh --version` and `node --version`.
+Git Graph `1.2.2` uses one package for all supported versions. Coverage is based on npm releases and the plugin’s dependency ranges as of December 27, 2026.
+
+| DSH series | Supported versions | Passed Chrome baseline checks |
+| --- | --- | --- |
+| 0.2 | All 23 releases starting at `0.2.0-rc.1` | `0.2.2-rc.5` |
+| 0.3 | All 6 releases, including alpha.1 and RC1–RC5 | `0.3.0-rc.5` |
+| 0.4 | `0.4.0-rc.1` with multi-directory workspaces | `0.4.0-rc.1` |
+
+The minimum version is `0.2.0-rc.1`. DSH 0.1 and `0.4.0-alpha.1` through `0.4.0-alpha.3` are unsupported.
+
+Check your environment with `dsh --version` and `node --version`.
 
 Use Node.js 24.9.0 or later and meet the requirements of your DSH release. DSH 0.4.0-rc.1 requires `^24.22.3 || >=26.13.1`.
 

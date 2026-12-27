@@ -9,7 +9,7 @@ Git Graph 使用 DSH 主机上的 Git。看提交历史不需要模型 API Key�
 
 ## DSH 0.2、0.3 和 0.4 RC1 要分别安装吗？
 
-不用。Git Graph 1.2.2 支持这三个版本系列。安装前请核对[具体版本和 Node.js 要求](../install/)。
+不用。Git Graph 1.2.2 支持 DSH 0.2 和 0.3 全部已发布版本，以及 0.4.0 RC1。安装前请核对[具体版本和 Node.js 要求](../install/)。
 
 ## 安装时为什么带 @whiteplusms，侧栏里却没有？
 

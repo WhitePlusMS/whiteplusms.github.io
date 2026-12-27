@@ -9,7 +9,7 @@ Git Graph uses Git on the DSH Host. You can inspect history without a model API 
 
 ## Do DSH 0.2, 0.3 and 0.4.0-rc.1 need separate packages?
 
-No. Git Graph 1.2.2 supports all three with one package. Check the [DSH and Node.js requirements](../install/) before installing.
+No. Git Graph 1.2.2 supports all published dsh 0.2 and 0.3 releases, plus 0.4.0 rc1 in one package. Check the [DSH and Node.js requirements](../install/) before installing.
 
 ## Why does the sidebar omit @whiteplusms?
 

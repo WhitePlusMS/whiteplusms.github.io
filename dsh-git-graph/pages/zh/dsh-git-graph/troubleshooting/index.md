@@ -16,7 +16,7 @@ version: "1.2.2"
 | `git --version` 和 `pnpm --version` | 确认主机能找到 Git 和 pnpm |
 | `dsh plugin --profile web list @whiteplusms/dsh-git-graph` | 查看 Web 配置内的安装结果和版本 |
 
-先核对[安装要求](../install/)。Git Graph 1.0.3 和 1.0.4 仅支持 DSH 0.3.0-rc.1。若看到版本不兼容提示，请检查实际安装的插件版本。pnpm 可能暂缓选用刚发布的版本，可以使用同一份 [GitHub 正式包](https://github.com/WhitePlusMS/dsh-git-graph/releases/latest/download/dsh-git-graph.tgz) 更新到 1.0.5 或更高版本。
+先核对[安装要求](../install/)。Git Graph 1.0.3 和 1.0.4 仅支持 DSH 0.3.0-rc.1。若看到版本不兼容提示，请检查实际安装的插件版本。pnpm 可能暂缓选用刚发布的版本，可以使用同一份 [GitHub 正式包](https://github.com/WhitePlusMS/dsh-git-graph/releases/latest/download/dsh-git-graph.tgz) 更新。DSH 0.4 RC1 请使用 Git Graph 1.2.2 或更高版本。
 
 ## DSH 自己就无法启动怎么办？
 

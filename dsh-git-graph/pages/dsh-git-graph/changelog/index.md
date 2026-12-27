@@ -11,7 +11,7 @@ Use [one install command](../install/) for all supported DSH versions starting w
 
 ## 1.2.2 · December 27, 2026
 
-[Switch repositories](../repositories/) across directories in DSH 0.4 RC1. Git Graph checks the selected path before each operation and retains support for DSH 0.2 and 0.3.
+[Switch repositories](../repositories/) across directories in DSH 0.4 RC1. Git Graph checks the selected path before each operation and supports all published DSH 0.2 and 0.3 releases starting at `0.2.0-rc.1`.
 
 [Download 1.2.2](https://github.com/WhitePlusMS/dsh-git-graph/releases/tag/v1.2.2)
 

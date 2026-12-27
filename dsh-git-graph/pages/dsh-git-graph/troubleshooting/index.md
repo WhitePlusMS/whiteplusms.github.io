@@ -16,7 +16,7 @@ Check the `web` profile on the machine running DSH Web. Install the scoped packa
 | `git --version` and `pnpm --version` | Whether the Host can find both tools |
 | `dsh plugin --profile web list @whiteplusms/dsh-git-graph` | The installed package and version in the Web profile |
 
-Check the [installation requirements](../install/). Git Graph 1.0.3 and 1.0.4 require DSH 0.3.0-rc.1. Check the installed version if DSH reports a mismatch. If pnpm delays a new release, install the [GitHub release archive](https://github.com/WhitePlusMS/dsh-git-graph/releases/latest/download/dsh-git-graph.tgz) for Git Graph 1.0.5 or later.
+Check the [installation requirements](../install/). Git Graph 1.0.3 and 1.0.4 require DSH 0.3.0-rc.1. Check the installed version if DSH reports a mismatch. If pnpm delays a new release, install the [GitHub release archive](https://github.com/WhitePlusMS/dsh-git-graph/releases/latest/download/dsh-git-graph.tgz) instead. DSH 0.4 RC1 requires Git Graph 1.2.2 or later.
 
 ## What if DSH itself fails to start?
 

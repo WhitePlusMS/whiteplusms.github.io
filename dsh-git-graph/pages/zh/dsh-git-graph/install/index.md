@@ -6,7 +6,17 @@ description: "在 DeepSeek Harness Web 中安装 @whiteplusms/dsh-git-graph。�
 install: true
 ---
 
-Git Graph 1.2.2 同时支持 DSH 0.2、0.3 和 0.4.0-rc.1，最低版本为 0.2.0-rc.1。请运行 `dsh --version` 和 `node --version` 检查环境。
+Git Graph `1.2.2` 使用同一个安装包。下表按 2026 年 12 月 27 日 npm 已发布版本与插件依赖声明核对。
+
+| DSH 系列 | 支持的版本 | Chrome 基础验收通过 |
+| --- | --- | --- |
+| 0.2 | 全部 23 个版本，从 `0.2.0-rc.1` 起 | `0.2.2-rc.5` |
+| 0.3 | 全部 6 个版本，含 alpha.1 和 RC1–RC5 | `0.3.0-rc.5` |
+| 0.4 | `0.4.0-rc.1`，支持多目录工作区 | `0.4.0-rc.1` |
+
+最低版本为 `0.2.0-rc.1`。不支持 DSH 0.1 系列和 `0.4.0-alpha.1` 至 `0.4.0-alpha.3`。
+
+运行 `dsh --version` 和 `node --version` 检查环境。
 
 插件要求 Node.js 24.9.0 或更高版本，同时需满足所用 DSH 的要求。DSH 0.4.0-rc.1 要求 `^24.22.3 || >=26.13.1`。
 
