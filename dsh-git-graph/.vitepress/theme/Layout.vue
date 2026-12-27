@@ -51,7 +51,7 @@ const questions=[
   'Refresh reads the local repository. Use Fetch from all remotes in Git Graph to update remote references, then check the remote branch. Pull only when you want to integrate the changes.',
   '刷新只会重新读取本地仓库。在 Git Graph 里点「从所有远端获取」，再查看对应的远端分支。需要把这些改动合入当前分支时再拉取。'],
  ['Do I need a different plugin for each DSH version?','不同版本的 DSH 需要分别安装吗？',
-  'No. Git Graph 1.2.2 supports all published dsh 0.2 and 0.3 releases, plus 0.4.0 rc1. The minimum is 0.2.0-rc.1. DSH 0.4 alpha builds are excluded. Use the same install command and restart DSH Web after updating.',
+  'No. Git Graph 1.2.2 supports all published DSH 0.2 and 0.3 releases, plus 0.4.0 RC1. The minimum is 0.2.0-rc.1. DSH 0.4 alpha builds are excluded. Use the same install command and restart DSH Web after updating.',
   '不用。Git Graph 1.2.2 支持 DSH 0.2 和 0.3 全部已发布版本，以及 0.4.0 RC1。最低版本为 0.2.0-rc.1，不含 0.4 的 alpha 版。使用同一条安装命令，更新后重启 DSH Web 即可。']
 ]
 const nav=computed(()=>[[base.value+'#features',zh.value?'功能演示':'Features'],[base.value+'install/',zh.value?'使用指南':'Docs'],[base.value+'faq/','FAQ'],[base.value+'changelog/',zh.value?'更新日志':'Changelog']])
